@@ -40,67 +40,19 @@ let ARC_LEN=Math.PI*108,arcReady=false,astrolabeSched=null,liveSnap={moon:'',day
 function ensureArc(){if(arcReady)return;const p=document.getElementById('solar-elapsed-path');if(p&&p.getTotalLength){const len=p.getTotalLength();if(len>0){ARC_LEN=len;p.setAttribute('stroke-dasharray',String(len));const n=document.getElementById('solar-night-path');if(n)n.setAttribute('stroke-dasharray',String(len));arcReady=true}}}
 function updateAstrolabe(nowMs,s){ensureArc();const cx=180,cy=140,r=108;const isDay=nowMs>=s.cycleSunriseMs&&nowMs<s.cycleSunsetMs;let frac,ang;if(isDay){frac=Math.min(1,Math.max(0,(nowMs-s.cycleSunriseMs)/Math.max(1,s.daylightMs)));ang=Math.PI-frac*Math.PI}else{frac=Math.min(1,Math.max(0,(nowMs-s.cycleSunsetMs)/Math.max(1,s.nightMs)));ang=-frac*Math.PI}const sx=cx+r*Math.cos(ang),sy=cy-r*Math.sin(ang);const halo=document.getElementById('sun-marker-halo'),core=document.getElementById('sun-marker-core');if(!halo||!core)return;halo.setAttribute('cx',sx.toFixed(2));halo.setAttribute('cy',sy.toFixed(2));core.setAttribute('cx',sx.toFixed(2));core.setAttribute('cy',sy.toFixed(2));if(isDay){halo.setAttribute('r','11');halo.setAttribute('fill','#d4b072');halo.setAttribute('fill-opacity','0.26');core.setAttribute('r','4.5');core.setAttribute('fill','#f0dfc0');core.setAttribute('stroke','#d4b072')}else{halo.setAttribute('r','9');halo.setAttribute('fill','#9fb2c9');halo.setAttribute('fill-opacity','0.18');core.setAttribute('r','3.4');core.setAttribute('fill','#0d1222');core.setAttribute('stroke','#9fb2c9')}const dayP=document.getElementById('solar-elapsed-path'),nightP=document.getElementById('solar-night-path');if(isDay){dayP.setAttribute('stroke-dashoffset',(ARC_LEN*(1-frac)).toFixed(2));dayP.setAttribute('stroke-opacity','1');nightP.setAttribute('stroke-dashoffset',String(ARC_LEN));nightP.setAttribute('stroke-opacity','0')}else{dayP.setAttribute('stroke-dashoffset','0');dayP.setAttribute('stroke-opacity','0.18');nightP.setAttribute('stroke-dashoffset',(ARC_LEN*(1-frac)).toFixed(2));nightP.setAttribute('stroke-opacity','0.7')}document.getElementById('astro-arc-mode').textContent=isDay?'DAYLIGHT ARC':'NIGHT ARC';document.getElementById('astro-sr').textContent=(isDay?'Daylight':'Night')+' arc '+(frac*100).toFixed(0)+' percent · '+s.current.ruler+' hour'}
 function renderCosmos(){const now=new Date(),nowMs=now.getTime();document.getElementById('live-time').textContent=now.toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});document.getElementById('live-day').textContent=now.toLocaleDateString(undefined,{weekday:'long'});document.getElementById('live-date').textContent=now.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});document.getElementById('loc-label').textContent=pill(locationState);const moon=moonInfo(now);const s=schedule(now,locationState.lat,locationState.lon);theme(s.current.ruler);astrolabeSched=s;updateAstrolabe(nowMs,s);document.getElementById('brand-sub').textContent=s.current.ruler+' Hour';document.getElementById('astro-chip').textContent=s.current.ruler+' Hour';document.getElementById('moon-lit-path').setAttribute('d',moonPath(moon.phase));document.getElementById('moon-name').textContent=moon.name;document.getElementById('moon-illum').textContent=moon.illum+'%';document.getElementById('moon-age').textContent=moon.age.toFixed(1)+'d';document.getElementById('day-ruler').textContent=s.dayRuler;document.getElementById('hour-ruler').textContent=s.current.ruler;document.getElementById('solar-sunrise').textContent=fmt(s.cycleSunriseMs);document.getElementById('solar-noon').textContent=fmt(s.cycleNoonMs);document.getElementById('solar-sunset').textContent=fmt(s.cycleSunsetMs);const dlH=Math.floor(s.daylightMs/3600000),dlM=Math.floor((s.daylightMs%3600000)/60000);document.getElementById('solar-length').textContent=dlH+'h '+dlM+'m';const minLeft=Math.floor(s.remainingMs/60000),secLeft=Math.floor((s.remainingMs%60000)/1000);document.getElementById('hour-range').textContent=fmt24(s.current.startMs)+' – '+fmt24(s.current.endMs);document.getElementById('hour-left').textContent=minLeft+'m '+String(secLeft).padStart(2,'0')+'s left';document.getElementById('hour-progress').style.width=s.progressPct.toFixed(1)+'%';const isDay=nowMs>=s.cycleSunriseMs&&nowMs<s.cycleSunsetMs;const L=living(s.dayRuler,s.current.ruler,moon.name,isDay);document.getElementById('ritual-pair').textContent=GLYPHS[s.current.ruler]+' '+s.current.ruler+' · '+moon.name;document.getElementById('ritual-title').textContent=L.title;document.getElementById('living-body').textContent=L.body;document.getElementById('living-practice').textContent=L.practice;document.getElementById('directive-day').textContent=DAY_FOCUS[s.dayRuler];document.getElementById('directive-lunar').textContent=MOON_FOCUS[moon.name];document.getElementById('directive-hour').textContent=s.current.ruler+': '+HOUR_FOCUS[s.current.ruler]+'.';document.getElementById('journal-context').textContent='Moon: '+moon.name+' · Day: '+s.dayRuler+' · Hour: '+s.current.ruler;if(s.current.index!==lastHourIdx){lastHourIdx=s.current.index;document.getElementById('seq-day').innerHTML=s.sequence.slice(0,12).map(h=>'<button type="button" class="'+(h.isCurrent?'cur':'')+'">'+SHORT[h.ruler]+'</button>').join('');document.getElementById('seq-night').innerHTML=s.sequence.slice(12,24).map(h=>'<button type="button" class="'+(h.isCurrent?'cur':'')+'">'+SHORT[h.ruler]+'</button>').join('');document.getElementById('timeline-list').innerHTML=s.sequence.map(h=>{const tag=h.isDay?'DAY':'NIGHT';return '<div class="timeline-row '+(h.isCurrent?'cur':'')+'" role="listitem"><span style="font-family:var(--mono);font-size:10px;color:var(--text-muted)">'+String(h.index).padStart(2,'0')+'</span><span>'+GLYPHS[h.ruler]+' '+h.ruler+' · '+tag+'</span><span style="font-family:var(--mono);font-size:11px">'+fmt(h.startMs)+' – '+fmt(h.endMs)+'</span></div>'}).join('')}const dayKey=now.toDateString();if(dayKey!==lastRxDay){lastRxDay=dayKey;const rx=retrogradeStatus(now);const n=rx.filter(x=>x.rx).length;document.getElementById('rx-count').textContent=n?n+' retrograde':'None retrograde';document.getElementById('rx-row').innerHTML=rx.map(x=>'<span class="rx-pill '+(x.rx?'rx':'')+'">'+(x.glyph||'')+' '+x.name+' '+(x.rx?'Rx':'D')+'</span>').join('')}const dNew=daysUntilPhase(now,0),dFull=daysUntilPhase(now,SYNODIC/2);const season=nextSeason(now);document.getElementById('cd-new').textContent=dNew.toFixed(1)+'d';document.getElementById('cd-full').textContent=dFull.toFixed(1)+'d';document.getElementById('cd-season').textContent=season.days.toFixed(1)+'d';document.getElementById('cd-season-name').textContent=season.name;document.getElementById('next-season-label').textContent=season.name.split(' ')[0].toUpperCase();liveSnap={moon:moon.name,day:s.dayRuler,hour:s.current.ruler};
-if(document.getElementById('view-forces').classList.contains('active'))renderForcesLive()}
-const PLANETS=[{n:'Sun',g:'☉',b:'Vital heat, visibility, and the will to stand in the open. Practice: one clear priority, spoken plainly.'},{n:'Moon',g:'☽',b:'Tides of body and feeling. Sleep, memory, and the near field. Practice: dim light before rest; name your state.'},{n:'Mercury',g:'☿',b:'Messages, routes, names, and exact speech. Practice: write it down; verify before you send.'},{n:'Venus',g:'♀',b:'Harmony, bond, and the care of what is already beautiful. Practice: clear the desk; answer kindly.'},{n:'Mars',g:'♂',b:'Heat aimed at a task. Courage without waste. Practice: move the body; finish the hard thing first.'},{n:'Jupiter',g:'♃',b:'The wide view. Generosity of attention and long growth. Practice: read outside your lane; share without scorekeeping.'},{n:'Saturn',g:'♄',b:'Limits as tools. Structure, time, and the kept promise. Practice: time-blocks; repair the system behind the mistake.'}];
-document.getElementById('planets-list').innerHTML=PLANETS.map(p=>'<div class="planet-card"><h3>'+p.g+' '+p.n+'</h3><p>'+p.b+'</p></div>').join('');
+if(document.getElementById('view-forces')&&document.getElementById('view-forces').classList.contains('active')&&window.SOLIS_LORE)window.SOLIS_LORE.renderForcesLive()}
+function renderPlanets(){
+  if(window.SOLIS_LORE&&window.SOLIS_LORE.renderPlanets){window.SOLIS_LORE.renderPlanets();return;}
+  const PLANETS=[{n:'Sun',g:'☉',b:'Vital heat and clear aim.'},{n:'Moon',g:'☽',b:'Body, mood, and rest.'},{n:'Mercury',g:'☿',b:'Messages and routes.'},{n:'Venus',g:'♀',b:'Harmony and bond.'},{n:'Mars',g:'♂',b:'Directed force.'},{n:'Jupiter',g:'♃',b:'Wide view and growth.'},{n:'Saturn',g:'♄',b:'Structure and duration.'}];
+  document.getElementById('planets-list').innerHTML=PLANETS.map(p=>'<div class="planet-card"><h3>'+p.g+' '+p.n+'</h3><p>'+p.b+'</p></div>').join('');
+}
 function renderForcesLive(){
-  const now=new Date();
-  const moon=moonInfo(now);
-  const s=schedule(now,locationState.lat,locationState.lon);
-  const isDay=now.getTime()>=s.cycleSunriseMs&&now.getTime()<s.cycleSunsetMs;
-  const light=isDay?'Daylight':'Night';
-  const el=document.getElementById('forces-live');
-  if(!el)return;
-  el.innerHTML='<p class="label label-brass">Active now</p>'+
-    '<h3>'+GLYPHS[s.dayRuler]+' '+s.dayRuler+' day · '+GLYPHS[s.current.ruler]+' '+s.current.ruler+' hour</h3>'+
-    '<p style="font-size:13px;color:var(--text-secondary);line-height:1.55">'+moon.name+' · '+light+' · '+(DAY_FOCUS[s.dayRuler]||'')+'</p>'+
-    '<div class="chips">'+
-      '<span class="force-chip">Day · '+s.dayRuler+'</span>'+
-      '<span class="force-chip">Hour · '+s.current.ruler+'</span>'+
-      '<span class="force-chip">'+moon.name+'</span>'+
-      '<span class="force-chip">'+light+'</span>'+
-    '</div>'+
-    '<p style="margin:0;font-size:12.5px;color:var(--brass-soft);line-height:1.5">This hour: '+(HOUR_FOCUS[s.current.ruler]||'')+'.</p>';
+  if(window.SOLIS_LORE&&window.SOLIS_LORE.renderForcesLive){window.SOLIS_LORE.renderForcesLive();return;}
 }
 function renderForces(){
-  const dayName=DAY_RULERS[new Date().getDay()];
-  const chaldean=CHALDEAN.map(p=>'<span class="'+(p===dayName||p===liveSnap.hour?'on':'')+'">'+GLYPHS[p]+'<br>'+p.slice(0,2)+'</span>').join('');
-  const rhythms=[
-    {t:'Circadian light',s:'Solar · daily',b:'Morning outdoor light sets the body clock for alertness; darkness allows melatonin. The observatory uses your local sunrise and sunset, not clock hours alone.',p:'Get real daylight early. Dim screens and overhead light in the last hour before sleep.'},
-    {t:'Unequal planetary hours',s:'Chaldean · from sunrise',b:'Daylight is divided into twelve hours of equal length for that day; night into twelve of its own length. Winter day-hours are short; summer night-hours are short. The sequence follows the Chaldean order starting from the day’s ruler.',p:'When you can, match the task to the hour—writing in Mercury, deep work in Saturn, rest in the Moon.'},
-    {t:'Lunar cadence',s:'Synodic · ~29.5 days',b:'Waxing light favors beginnings and build. The full moon is bright and demanding. Waning light favors edit, prune, and recovery. The new moon is a quiet reset—not an emergency.',p:'Start under the thin crescent. Finish and release under the wane. Protect sleep near the full.'},
-    {t:'Seasons & axial tilt',s:'Tropical · year',b:'Earth’s 23.4° tilt drives the length of day. Longer light supports outward push; longer dark supports consolidation. The equinoxes and solstices are hinges, not deadlines.',p:'Align ambitious outward work with the brighter half of the year. Keep winter for structure, craft, and repair.'}
-  ];
-  const hermetic=[
-    {n:'I',t:'Mentalism',q:'The All is Mind.',b:'Attention shapes the day you inhabit. What you feed the mind in the first and last hours of light sets the tone more than most intentions.',p:'Guard inputs. One clear priority beats a crowded feed.'},
-    {n:'II',t:'Correspondence',q:'As above, so below.',b:'Patterns repeat across scale. A messy desk and a messy week often share one root. The sky is a large clock for smaller cycles—not a script you must obey.',p:'When stuck, change the scale: write the day as a sentence, or the year as a single aim.'},
-    {n:'III',t:'Vibration',q:'Nothing rests.',b:'Stagnation is energy held still. The body moves before the mind unknots. Planetary hours are one way of naming that motion.',p:'If thought loops, walk. If work stalls, change the medium—pen, voice, tools.'},
-    {n:'IV',t:'Polarity',q:'Everything is dual.',b:'Opposites sit on one continuum. Friction and focus, rest and drive, are not enemies; they are ends of the same line.',p:'Name the pole you are on, then take one step toward balance—not a swing to the other extreme.'},
-    {n:'V',t:'Rhythm',q:'Everything flows.',b:'Every push needs a return. Burnout is rhythm ignored until the body collects the debt.',p:'Schedule recovery before you need it. Treat the night hours as part of the work.'},
-    {n:'VI',t:'Cause & Effect',q:'Every cause has its effect.',b:'Results compound from inputs. The journal exists so patterns can become visible without drama.',p:'Trace a problem one step upstream. Fix the habit, not only the symptom.'},
-    {n:'VII',t:'Gender',q:'Active & receptive.',b:'Execution and incubation need each other. Daylight favors the active pole; night the receptive. Neither is lesser.',p:'Alternate cleanly: do the hard thing, then let silence work.'}
-  ];
-  const method=[
-    {t:'What this observatory is',b:'A local clock built from sunrise, sunset, the classical seven, and the synodic moon. It orients; it does not command.'},
-    {t:'What it is not',b:'Not an ephemeris for navigation. Retrogrades use mean elements. Moon phase is synodic. Times are only as good as your location.'},
-    {t:'How to use it',b:'Glance at the living summary. Match one task to the hour when you can. Log a few notes. Let patterns appear over weeks—not one dramatic day.'}
-  ];
-  let html='';
-  html+='<div class="force-section"><h3>Natural rhythms</h3>';
-  rhythms.forEach(r=>{html+='<div class="force-card"><h4>'+r.t+'</h4><div class="sub">'+r.s+'</div><p>'+r.b+'</p><div class="practice">'+r.p+'</div></div>'});
-  html+='</div>';
-  html+='<div class="force-section"><h3>Chaldean order</h3>';
-  html+='<div class="force-card"><p>The classical sequence of the seven: Saturn → Jupiter → Mars → Sun → Venus → Mercury → Moon. The day ruler starts the count at sunrise; each unequal hour steps one place forward.</p>';
-  html+='<div class="chaldean-strip">'+chaldean+'</div>';
-  html+='<p class="honesty" style="margin-top:8px">Highlighted when it matches today’s ruler or the current hour.</p></div></div>';
-  html+='<div class="force-section"><h3>Seven Hermetic principles</h3>';
-  hermetic.forEach(h=>{html+='<div class="force-card"><div class="hermetic-num">'+h.n+' · '+h.t+'</div><h4 style="font-style:italic;color:var(--text-secondary);font-size:14px">“'+h.q+'”</h4><p>'+h.b+'</p><div class="practice">'+h.p+'</div></div>'});
-  html+='</div>';
-  html+='<div class="force-section"><h3>Method</h3>';
-  method.forEach(m=>{html+='<div class="force-card"><h4>'+m.t+'</h4><p>'+m.b+'</p></div>'});
-  html+='</div>';
-  document.getElementById('forces-list').innerHTML=html;
-  renderForcesLive();
+  if(window.SOLIS_LORE&&window.SOLIS_LORE.renderForces){window.SOLIS_LORE.renderForces();return;}
+  const el=document.getElementById('forces-list');
+  if(el)el.innerHTML='<p class="label">Loading teaching content…</p>';
 }
 let entries=load(JOURNAL_KEY,[]);if(!Array.isArray(entries))entries=[];
 function mode(arr){if(!arr.length)return'—';const c={};arr.forEach(x=>{c[x]=(c[x]||0)+1});return Object.entries(c).sort((a,b)=>b[1]-a[1])[0][0]}
@@ -109,7 +61,7 @@ function renderJournal(){renderInsights();const list=document.getElementById('jo
 document.getElementById('journal-save').addEventListener('click',()=>{const text=document.getElementById('journal-input').value.trim();if(!text)return toast('Enter a reflection first.');entries.unshift({id:Date.now()+'-'+Math.random().toString(36).slice(2,6),timestamp:new Date().toISOString(),mood:document.getElementById('journal-mood').value,moon:liveSnap.moon,dayRuler:liveSnap.day,hourRuler:liveSnap.hour,text});save(JOURNAL_KEY,entries);document.getElementById('journal-input').value='';renderJournal();toast('Saved.')});
 document.getElementById('journal-export').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(entries,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='solis-noir-journal.json';a.click();URL.revokeObjectURL(a.href);toast('Exported.')});
 const views={cosmos:document.getElementById('view-cosmos'),planets:document.getElementById('view-planets'),forces:document.getElementById('view-forces'),journal:document.getElementById('view-journal')};
-document.querySelectorAll('.nav-item').forEach(btn=>btn.addEventListener('click',()=>{const tab=btn.getAttribute('data-tab');Object.keys(views).forEach(k=>views[k].classList.toggle('active',k===tab));document.querySelectorAll('.nav-item').forEach(x=>{x.classList.toggle('active',x===btn);x.setAttribute('aria-current',x===btn?'page':'false')});window.scrollTo({top:0,behavior:'smooth'});if(tab==='journal')renderJournal();if(tab==='forces')renderForces()}));
+document.querySelectorAll('.nav-item').forEach(btn=>btn.addEventListener('click',()=>{const tab=btn.getAttribute('data-tab');Object.keys(views).forEach(k=>views[k].classList.toggle('active',k===tab));document.querySelectorAll('.nav-item').forEach(x=>{x.classList.toggle('active',x===btn);x.setAttribute('aria-current',x===btn?'page':'false')});window.scrollTo({top:0,behavior:'smooth'});if(tab==='journal')renderJournal();if(tab==='forces')renderForces();if(tab==='planets')renderPlanets()}));
 document.getElementById('timeline-toggle').addEventListener('click',()=>{const list=document.getElementById('timeline-list');const open=!list.classList.contains('open');list.classList.toggle('open',open);document.getElementById('timeline-toggle').setAttribute('aria-expanded',String(open));document.getElementById('timeline-chev').textContent=open?'▴':'▾'});
 const locModal=document.getElementById('loc-modal'),locBanner=document.getElementById('loc-banner');
 function updateLocDetail(){document.getElementById('loc-detail').textContent=locationState.label+' · '+locationState.lat.toFixed(4)+', '+locationState.lon.toFixed(4)}
@@ -127,6 +79,9 @@ try{if(!localStorage.getItem(LOC_ONBOARD_KEY))locBanner.classList.add('show')}ca
 updateLocDetail();renderCosmos();setInterval(renderCosmos,1000);
 const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!reduced){let last=0;function frame(ts){if(ts-last>=50&&astrolabeSched){last=ts;updateAstrolabe(Date.now(),astrolabeSched)}requestAnimationFrame(frame)}requestAnimationFrame(frame)}else{document.querySelectorAll('#astrolabe-svg animateTransform').forEach(el=>el.remove())}
-renderJournal();
+window.schedule=schedule;window.moonInfo=moonInfo;window.DAY_RULERS=DAY_RULERS;
+Object.defineProperty(window,'locationState',{get:function(){return locationState}});
+Object.defineProperty(window,'liveSnap',{get:function(){return liveSnap},set:function(v){liveSnap=v}});
+renderPlanets();
 renderForces();
 })();
