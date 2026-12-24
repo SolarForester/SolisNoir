@@ -236,12 +236,8 @@
     table += '</tbody></table></div>';
 
     const cards = PLANETS.map(p => {
-      return (
-        '<article class="lore-card planet-card">' +
-          '<header class="lore-head">' +
-            '<h3>' + p.g + ' ' + esc(p.n) + '</h3>' +
-            '<p class="sub">' + esc(p.day) + ' · ' + esc(p.metal) + ' · ' + esc(p.color) + '</p>' +
-          '</header>' +
+      const slug = 'p-' + p.n.toLowerCase();
+      const body =
           '<p class="lore-lead">' + esc(p.essence) + '</p>' +
           '<div class="lore-block"><h4>In the old order</h4><p>' + esc(p.classical) + '</p></div>' +
           '<div class="lore-grid">' +
@@ -252,12 +248,30 @@
           '<div class="lore-block"><h4>Try this</h4><ul class="lore-list">' +
             p.practices.map(x => '<li>' + esc(x) + '</li>').join('') +
           '</ul></div>' +
-          '<div class="lore-block practice"><h4>Hours and day</h4><p>' + esc(p.hour) + ' ' + esc(p.dayNote) + '</p></div>' +
+          '<div class="lore-block practice"><h4>Hours and day</h4><p>' + esc(p.hour) + ' ' + esc(p.dayNote) + '</p></div>';
+      return (
+        '<article class="lore-card planet-card ' + slug + '" data-planet="' + esc(p.n) + '">' +
+          '<button type="button" class="planet-toggle" aria-expanded="false">' +
+            '<header class="lore-head" style="flex:1">' +
+              '<h3>' + p.g + ' ' + esc(p.n) + '</h3>' +
+              '<p class="sub">' + esc(p.day) + ' · ' + esc(p.metal) + ' · ' + esc(p.color) + '</p>' +
+            '</header>' +
+            '<span class="planet-chevron" aria-hidden="true">✧</span>' +
+          '</button>' +
+          '<div class="planet-body">' + body + '</div>' +
         '</article>'
       );
     }).join('');
 
     root.innerHTML = table + cards;
+    root.querySelectorAll('.planet-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.planet-card');
+        const open = !card.classList.contains('open');
+        card.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', String(open));
+      });
+    });
   }
 
   function renderForcesLive() {
@@ -301,7 +315,7 @@
     let html = '';
 
     html += '<div class="force-section"><h3>Rhythm at a glance</h3>';
-    html += '<article class="force-card lore-card" style="padding:12px 10px"><table class="compare-table"><thead><tr><th>Rhythm</th><th>Scale</th><th>Practice</th></tr></thead><tbody>';
+    html += '<article class="force-card lore-card f-hours" style="padding:12px 10px"><table class="compare-table"><thead><tr><th>Rhythm</th><th>Scale</th><th>Practice</th></tr></thead><tbody>';
     RHYTHMS.forEach(r => {
       html += '<tr><td class="name">' + esc(r.t) + '</td><td class="meta">' + esc(r.s) + '</td><td>' + esc(r.p) + '</td></tr>';
     });
@@ -310,7 +324,7 @@
     html += '<div class="force-section"><h3>Natural rhythms</h3>';
     RHYTHMS.forEach(r => {
       html +=
-        '<article class="force-card lore-card">' +
+        '<article class="force-card lore-card ' + ({'Circadian light':'f-circadian','Unequal planetary hours':'f-hours','Lunar cadence':'f-lunar','Seasons and tilt':'f-season','The seven classical bodies':'f-seven'}[r.t]||'') + '">' +
           '<h4>' + esc(r.t) + '</h4>' +
           '<div class="sub">' + esc(r.s) + '</div>' +
           '<p>' + esc(r.b) + '</p>' +
@@ -321,7 +335,7 @@
     html += '</div>';
 
     html += '<div class="force-section"><h3>Weekday rulers</h3>';
-    html += '<article class="force-card lore-card"><p>Each weekday carries a classical ruler. You can still hear it in the names: Saturday, Sunday, Monday. The ruler colors the first hour after sunrise and sets a default emphasis for the day.</p>';
+    html += '<article class="force-card lore-card f-weekday"><p>Each weekday carries a classical ruler. You can still hear it in the names: Saturday, Sunday, Monday. The ruler colors the first hour after sunrise and sets a default emphasis for the day.</p>';
     html += '<div class="day-table">';
     DAY_TABLE.forEach(row => {
       html +=
@@ -335,7 +349,7 @@
 
     html += '<div class="force-section"><h3>Chaldean order</h3>';
     html +=
-      '<article class="force-card lore-card">' +
+      '<article class="force-card lore-card f-chaldean">' +
         '<p>Slow to fast in the traditional sequence: Saturn, Jupiter, Mars, Sun, Venus, Mercury, Moon. The day ruler starts the count at sunrise; each unequal hour steps one place forward. After the Moon, Saturn returns.</p>' +
         '<div class="chaldean-strip">' + chaldean + '</div>' +
         '<p class="sub" style="margin-top:8px;margin-bottom:0">Today\'s ruler and the current hour are lit.</p>' +
@@ -345,7 +359,7 @@
     html += '<p class="lore-section-lead">Old lenses for attention and practice. Held lightly, they keep the observatory honest.</p>';
     HERMETIC.forEach(h => {
       html +=
-        '<article class="force-card lore-card">' +
+        '<article class="force-card lore-card f-hermetic">' +
           '<div class="hermetic-num">' + h.n + ' · ' + esc(h.t) + '</div>' +
           '<h4 class="lore-quote">"' + esc(h.q) + '"</h4>' +
           '<p>' + esc(h.b) + '</p>' +
@@ -357,7 +371,7 @@
     html += '<div class="force-section"><h3>How to hold this</h3>';
     METHOD.forEach(m => {
       html +=
-        '<article class="force-card lore-card">' +
+        '<article class="force-card lore-card f-method">' +
           '<h4>' + esc(m.t) + '</h4>' +
           '<p>' + esc(m.b) + '</p>' +
         '</article>';
