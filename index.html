@@ -939,6 +939,92 @@
     .hidden { display: none !important; }
     .mt-2 { margin-top: 8px; }
     .mt-3 { margin-top: 12px; }
+
+    /* First-visit location banner */
+    .loc-banner {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(212, 176, 114, 0.28);
+      background: linear-gradient(160deg, rgba(212, 176, 114, 0.10), rgba(13, 18, 34, 0.85));
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+    .loc-banner.show { display: flex; }
+    .loc-banner p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    .loc-banner-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* Collapsible secondary sky blocks on mobile */
+    .secondary-block-toggle {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+    }
+    .secondary-block-toggle:hover {
+      border-color: var(--accent);
+      color: var(--accent-soft);
+    }
+    @media (max-width: 560px) {
+      .secondary-block-toggle { display: flex; }
+      .secondary-blocks.collapsed > .panel { display: none; }
+    }
+
+    .about-list {
+      list-style: none;
+      margin-top: 12px;
+    }
+    .about-list li {
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    .about-list li:last-child { border-bottom: none; }
+    .about-list strong {
+      color: var(--brass-soft);
+      font-weight: 500;
+    }
+
+    .insight-line {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: rgba(5, 7, 14, 0.55);
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    .insight-line strong { color: var(--accent-soft); font-weight: 500; }
+
+    .manual-coord-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
   </style>
 </head>
 <body>
@@ -957,11 +1043,25 @@
         </div>
       </div>
 
-      <button id="loc-btn" type="button" class="loc-btn" aria-label="Observer location settings">
-        <span class="loc-dot"></span>
-        <span id="loc-label">43.76°N 71.69°W</span>
-      </button>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <button id="about-btn" type="button" class="loc-btn" aria-label="About and sources" title="About & sources">
+          <span style="font-family:var(--font-serif); font-size:13px; line-height:1;">?</span>
+        </button>
+        <button id="loc-btn" type="button" class="loc-btn" aria-label="Observer location settings">
+          <span class="loc-dot"></span>
+          <span id="loc-label">43.76°N 71.69°W</span>
+        </button>
+      </div>
     </header>
+
+    <!-- First-visit location onboarding -->
+    <div id="loc-banner" class="loc-banner" role="region" aria-label="Set observer location">
+      <p><strong style="color:var(--brass-soft); font-weight:500;">Set your observing location</strong> — sunrise, unequal planetary hours, and sky visibility use your coordinates. Default is Plymouth, NH.</p>
+      <div class="loc-banner-actions">
+        <button id="banner-gps-btn" type="button" class="btn-primary" style="padding:10px 12px;">Use My Location</button>
+        <button id="banner-dismiss-btn" type="button" class="btn-outline" style="width:100%;">Keep Plymouth, NH</button>
+      </div>
+    </div>
 
     <!-- ============================================================
          TAB 1: COSMOS
@@ -1128,50 +1228,60 @@
         </div>
       </section>
 
-      <!-- Retrograde Status Indicator -->
-      <section class="panel">
-        <div class="panel-header">
-          <span class="label">Retrograde Monitor</span>
-          <span id="rx-summary" class="label label-accent">Checking…</span>
-        </div>
-        <div id="rx-container" class="rx-row"></div>
-        <p class="mono" style="font-size:10px; color:var(--text-muted); margin-top:10px;">
-          Calculated from heliocentric vs. geocentric orbital longitude (mean Keplerian model).
-        </p>
-      </section>
+      <!-- Secondary sky data (collapsible on small screens) -->
+      <button id="secondary-toggle" type="button" class="secondary-block-toggle" aria-expanded="false">
+        <span>More sky data · Rx · Countdowns · NWS</span>
+        <span id="secondary-chev">▾</span>
+      </button>
+      <div id="secondary-blocks" class="secondary-blocks collapsed" style="display:flex; flex-direction:column; gap:16px;">
+        <!-- Retrograde Status Indicator -->
+        <section class="panel">
+          <div class="panel-header">
+            <span class="label">Retrograde Monitor</span>
+            <span id="rx-summary" class="label label-accent">Checking…</span>
+          </div>
+          <div id="rx-container" class="rx-row"></div>
+          <p class="mono" style="font-size:10px; color:var(--text-muted); margin-top:10px;">
+            Approximate · mean Keplerian elements (heliocentric → geocentric longitude). Not high-precision ephemeris.
+          </p>
+        </section>
 
-      <!-- Astronomical Countdowns -->
-      <section class="panel">
-        <div class="panel-header">
-          <span class="label">Celestial Countdowns</span>
-          <span id="season-badge" class="label label-brass">--</span>
-        </div>
-        <div id="countdown-grid" class="cd-grid"></div>
-      </section>
+        <!-- Astronomical Countdowns -->
+        <section class="panel">
+          <div class="panel-header">
+            <span class="label">Celestial Countdowns</span>
+            <span id="season-badge" class="label label-brass">--</span>
+          </div>
+          <div id="countdown-grid" class="cd-grid"></div>
+          <p class="mono" style="font-size:10px; color:var(--text-muted); margin-top:10px;">
+            Season times approximate · eclipse list curated as of 2026.
+          </p>
+        </section>
 
-      <!-- Live Sky Visibility (weather.gov with graceful offline fallback) -->
-      <section class="panel">
-        <div class="panel-header">
-          <span class="label">Sky Visibility · NWS</span>
-          <button id="refresh-sky-btn" type="button" class="btn-outline" style="padding:4px 9px; font-size:9px;">Refresh</button>
-        </div>
-        <p id="sky-condition" style="font-size:13.5px; color:var(--text);">Checking weather.gov for your coordinates…</p>
-        <div class="sky-grid">
-          <div class="sky-stat">
-            <p class="label">Clouds</p>
-            <p id="sky-clouds" class="sky-val">--</p>
+        <!-- Live Sky Visibility (weather.gov with graceful offline fallback) -->
+        <section class="panel">
+          <div class="panel-header">
+            <span class="label">Sky Visibility · NWS</span>
+            <button id="refresh-sky-btn" type="button" class="btn-outline" style="padding:4px 9px; font-size:9px;">Refresh</button>
           </div>
-          <div class="sky-stat">
-            <p class="label">Temp</p>
-            <p id="sky-temp" class="sky-val">--</p>
+          <p id="sky-condition" style="font-size:13.5px; color:var(--text);">Checking weather.gov for your coordinates…</p>
+          <div class="sky-grid">
+            <div class="sky-stat">
+              <p class="label">Clouds</p>
+              <p id="sky-clouds" class="sky-val">--</p>
+            </div>
+            <div class="sky-stat">
+              <p class="label">Temp</p>
+              <p id="sky-temp" class="sky-val">--</p>
+            </div>
+            <div class="sky-stat">
+              <p class="label">Viewing</p>
+              <p id="sky-viewing" class="sky-val">--</p>
+            </div>
           </div>
-          <div class="sky-stat">
-            <p class="label">Viewing</p>
-            <p id="sky-viewing" class="sky-val">--</p>
-          </div>
-        </div>
-        <p id="sky-note" class="mono" style="font-size:10px; color:var(--text-muted); margin-top:10px;">Source: api.weather.gov</p>
-      </section>
+          <p id="sky-note" class="mono" style="font-size:10px; color:var(--text-muted); margin-top:10px;">Source: api.weather.gov (US coverage)</p>
+        </section>
+      </div>
     </main>
 
     <!-- ============================================================
@@ -1224,6 +1334,7 @@
           <div class="insight-box"><p class="label">Common Moon</p><p class="insight-val" id="ins-moon">—</p></div>
           <div class="insight-box"><p class="label">Common Hour</p><p class="insight-val" id="ins-hour">—</p></div>
         </div>
+        <p id="insight-line" class="insight-line hidden">Log a few reflections to surface patterns across mood, day ruler, and planetary hour.</p>
       </div>
 
       <!-- Entry Form -->
@@ -1247,9 +1358,10 @@
         </form>
       </div>
 
+      <input id="journal-search" type="search" class="field-input" placeholder="Search log…" aria-label="Search journal" />
       <div class="grid-2">
-        <input id="journal-search" type="search" class="field-input" placeholder="Search log…" aria-label="Search journal" />
         <button id="export-json-btn" type="button" class="btn-outline" style="width:100%;">Export JSON</button>
+        <button id="export-md-btn" type="button" class="btn-outline" style="width:100%;">Export Markdown</button>
       </div>
 
       <div id="journal-list" class="stack-sm"></div>
@@ -1289,15 +1401,43 @@
         <button id="loc-close-btn" type="button" class="btn-outline">Close</button>
       </div>
       <p style="font-size:12.5px; color:var(--text-secondary); margin-top:10px;">
-        Real sunrise, sunset, unequal planetary hours, and weather.gov sky visibility use your coordinates.
+        Sunrise, sunset, unequal planetary hours, and (in the US) weather.gov sky visibility use your coordinates.
       </p>
       <div id="loc-current-detail" class="mono" style="font-size:12px; color:var(--brass-soft); margin:12px 0; padding:10px; border-radius:6px; border:1px solid var(--border); background:rgba(5,7,14,0.6);">
         Plymouth, NH · 43.7570°N, 71.6880°W
       </div>
       <div class="stack-sm">
         <button id="use-gps-btn" type="button" class="btn-primary">Use Device Geolocation</button>
-        <button id="reset-loc-btn" type="button" class="btn-outline" style="width:100%;">Reset to Plymouth, NH (43.757, -71.688)</button>
+        <p class="label" style="margin-top:4px;">Or enter coordinates</p>
+        <div class="manual-coord-row">
+          <input id="manual-lat" type="number" step="0.0001" min="-90" max="90" class="field-input" placeholder="Lat (e.g. 40.71)" aria-label="Latitude" />
+          <input id="manual-lon" type="number" step="0.0001" min="-180" max="180" class="field-input" placeholder="Lon (e.g. -74.01)" aria-label="Longitude" />
+        </div>
+        <button id="apply-manual-loc-btn" type="button" class="btn-outline" style="width:100%;">Apply Coordinates</button>
+        <button id="reset-loc-btn" type="button" class="btn-outline" style="width:100%;">Reset to Plymouth, NH</button>
       </div>
+    </div>
+  </div>
+
+  <!-- About / Sources Modal -->
+  <div id="about-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="about-modal-title">
+    <div class="modal-sheet">
+      <div class="flex-between">
+        <div>
+          <p class="label label-accent">Observatory Notes</p>
+          <h2 id="about-modal-title" class="serif" style="font-size:21px; font-weight:400; margin-top:2px;">About &amp; Sources</h2>
+        </div>
+        <button id="about-close-btn" type="button" class="btn-outline">Close</button>
+      </div>
+      <ul class="about-list">
+        <li><strong>Solar times</strong> — NOAA / Meeus-style equations of time and solar declination for local sunrise, noon, and sunset.</li>
+        <li><strong>Planetary hours</strong> — Classical Chaldean order, unequal day/night hours measured from local sunrise → sunset → next sunrise (not equal 60-minute clock hours).</li>
+        <li><strong>Moon phase</strong> — Synodic age from a fixed new-moon epoch; illumination is a cosine approximation.</li>
+        <li><strong>Retrogrades</strong> — Approximate from mean Keplerian orbital elements (heliocentric → geocentric longitude). Not a high-precision ephemeris.</li>
+        <li><strong>Seasons &amp; eclipses</strong> — Season instants approximate; eclipse list curated as of 2026.</li>
+        <li><strong>Sky visibility</strong> — Live conditions from api.weather.gov when coordinates fall inside NWS coverage; otherwise offline cache or local fallback.</li>
+        <li><strong>Journal</strong> — Stored only in this browser (localStorage), exported as JSON or Markdown on demand.</li>
+      </ul>
     </div>
   </div>
 
@@ -1313,8 +1453,10 @@
       // ============================================================
       const DEFAULT_LOC = { lat: 43.757, lon: -71.688, label: 'Plymouth, NH' };
       const LOC_KEY = 'solis_noir_location_v1';
+      const LOC_ONBOARD_KEY = 'solis_noir_loc_onboarded_v1';
       const JOURNAL_KEY = 'solis_noir_journal_v4';
       const SKY_CACHE_KEY = 'solis_noir_sky_v1';
+      const SECONDARY_OPEN_KEY = 'solis_noir_secondary_open_v1';
 
       const CHALDEAN_ORDER = ['Saturn', 'Jupiter', 'Mars', 'Sun', 'Venus', 'Mercury', 'Moon'];
       const DAY_RULERS = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn'];
@@ -1983,8 +2125,16 @@
         return `${pairs[0][0]} (${pairs[0][1]})`;
       }
 
+      function topPair(counts) {
+        const pairs = Object.entries(counts);
+        if (!pairs.length) return null;
+        pairs.sort((a, b) => b[1] - a[1]);
+        return pairs[0];
+      }
+
       function renderInsights() {
         const moods = {}, days = {}, moons = {}, hours = {};
+        const moodHour = {};
         entries.forEach((e) => {
           if (e.mood) moods[e.mood] = (moods[e.mood] || 0) + 1;
           if (e.dayRuler) days[e.dayRuler] = (days[e.dayRuler] || 0) + 1;
@@ -1993,11 +2143,33 @@
             moons[short] = (moons[short] || 0) + 1;
           }
           if (e.hourRuler) hours[e.hourRuler] = (hours[e.hourRuler] || 0) + 1;
+          if (e.mood && e.hourRuler) {
+            const k = `${e.mood} · ${e.hourRuler}`;
+            moodHour[k] = (moodHour[k] || 0) + 1;
+          }
         });
         document.getElementById('ins-mood').textContent = topKey(moods);
         document.getElementById('ins-day').textContent = topKey(days);
         document.getElementById('ins-moon').textContent = topKey(moons);
         document.getElementById('ins-hour').textContent = topKey(hours);
+
+        const line = document.getElementById('insight-line');
+        if (entries.length < 3) {
+          line.classList.remove('hidden');
+          line.innerHTML = 'Log a few reflections to surface patterns across mood, day ruler, and planetary hour.';
+        } else {
+          const pair = topPair(moodHour);
+          const topMood = topPair(moods);
+          const topHour = topPair(hours);
+          line.classList.remove('hidden');
+          if (pair && pair[1] >= 2) {
+            line.innerHTML = `Most frequent pairing: <strong>${esc(pair[0])}</strong> (${pair[1]} notes).`;
+          } else if (topMood && topHour) {
+            line.innerHTML = `Dominant mood <strong>${esc(topMood[0])}</strong> · common hour <strong>${esc(topHour[0])}</strong>.`;
+          } else {
+            line.innerHTML = `${entries.length} field notes recorded. Patterns will sharpen with more entries.`;
+          }
+        }
       }
 
       function renderJournal() {
@@ -2074,46 +2246,133 @@
         toast('Exported journal JSON.');
       });
 
-      // ============================================================
-      // 10. LOCATION MODAL, NAVIGATION & PWA REGISTRATION
-      // ============================================================
-      const locModal = document.getElementById('loc-modal');
-      function updateLocDetail() {
-        document.getElementById('loc-current-detail').textContent = `${locationState.label} · ${locationState.lat.toFixed(4)}, ${locationState.lon.toFixed(4)}`;
-      }
-      document.getElementById('loc-btn').addEventListener('click', () => { updateLocDetail(); locModal.classList.add('open'); });
-      document.getElementById('loc-close-btn').addEventListener('click', () => locModal.classList.remove('open'));
-      locModal.addEventListener('click', (e) => { if (e.target === locModal) locModal.classList.remove('open'); });
-
-      document.getElementById('use-gps-btn').addEventListener('click', () => {
-        if (!navigator.geolocation) return toast('Geolocation unavailable.');
-        toast('Acquiring coordinates…');
-        navigator.geolocation.getCurrentPosition(
-          (pos) => {
-            locationState = { lat: pos.coords.latitude, lon: pos.coords.longitude, label: 'Device GPS' };
-            saveJSON(LOC_KEY, locationState);
-            lastHourKey = '';
-            updateLocDetail();
-            renderCosmos();
-            fetchSkyVisibility(true);
-            locModal.classList.remove('open');
-            toast('Coordinates updated.');
-          },
-          () => toast('Location permission denied.'),
-          { enableHighAccuracy: false, timeout: 8000 }
-        );
+      document.getElementById('export-md-btn').addEventListener('click', () => {
+        if (!entries.length) return toast('No entries to export.');
+        const lines = ['# Solis Noir Field Notes', ''];
+        entries.forEach((e) => {
+          lines.push(`## ${e.timestamp}`);
+          lines.push(`- Mood: ${e.mood || '—'}`);
+          lines.push(`- Moon: ${e.moon || '—'}`);
+          lines.push(`- Day ruler: ${e.dayRuler || '—'}`);
+          lines.push(`- Hour ruler: ${e.hourRuler || '—'}`);
+          lines.push('');
+          lines.push(e.text || '');
+          lines.push('');
+          lines.push('---');
+          lines.push('');
+        });
+        const blob = new Blob([lines.join('\n')], { type: 'text/markdown' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `solis-noir-journal-${new Date().toISOString().slice(0, 10)}.md`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        toast('Exported journal Markdown.');
       });
 
-      document.getElementById('reset-loc-btn').addEventListener('click', () => {
-        locationState = { ...DEFAULT_LOC };
+      // ============================================================
+      // 10. LOCATION, ABOUT, SECONDARY BLOCKS, NAV & PWA
+      // ============================================================
+      const locModal = document.getElementById('loc-modal');
+      const aboutModal = document.getElementById('about-modal');
+      const locBanner = document.getElementById('loc-banner');
+
+      function markOnboarded() {
+        try { localStorage.setItem(LOC_ONBOARD_KEY, '1'); } catch {}
+        locBanner.classList.remove('show');
+      }
+
+      function applyLocation(next, msg) {
+        locationState = next;
         saveJSON(LOC_KEY, locationState);
         lastHourKey = '';
         updateLocDetail();
         renderCosmos();
         fetchSkyVisibility(true);
-        locModal.classList.remove('open');
-        toast('Reset to Plymouth, NH.');
+        markOnboarded();
+        if (msg) toast(msg);
+      }
+
+      function updateLocDetail() {
+        document.getElementById('loc-current-detail').textContent =
+          `${locationState.label} · ${locationState.lat.toFixed(4)}, ${locationState.lon.toFixed(4)}`;
+        document.getElementById('manual-lat').value = locationState.lat.toFixed(4);
+        document.getElementById('manual-lon').value = locationState.lon.toFixed(4);
+      }
+
+      function requestGps(fromBanner) {
+        if (!navigator.geolocation) return toast('Geolocation unavailable.');
+        toast('Acquiring coordinates…');
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            applyLocation(
+              { lat: pos.coords.latitude, lon: pos.coords.longitude, label: 'Device GPS' },
+              'Coordinates updated.'
+            );
+            locModal.classList.remove('open');
+          },
+          () => toast('Location permission denied.'),
+          { enableHighAccuracy: false, timeout: 8000 }
+        );
+      }
+
+      document.getElementById('loc-btn').addEventListener('click', () => {
+        updateLocDetail();
+        locModal.classList.add('open');
       });
+      document.getElementById('loc-close-btn').addEventListener('click', () => locModal.classList.remove('open'));
+      locModal.addEventListener('click', (e) => { if (e.target === locModal) locModal.classList.remove('open'); });
+
+      document.getElementById('use-gps-btn').addEventListener('click', () => requestGps(false));
+      document.getElementById('banner-gps-btn').addEventListener('click', () => requestGps(true));
+      document.getElementById('banner-dismiss-btn').addEventListener('click', () => {
+        markOnboarded();
+        toast('Using Plymouth, NH.');
+      });
+
+      document.getElementById('apply-manual-loc-btn').addEventListener('click', () => {
+        const lat = parseFloat(document.getElementById('manual-lat').value);
+        const lon = parseFloat(document.getElementById('manual-lon').value);
+        if (!Number.isFinite(lat) || !Number.isFinite(lon) || lat < -90 || lat > 90 || lon < -180 || lon > 180) {
+          return toast('Enter valid latitude (−90…90) and longitude (−180…180).');
+        }
+        applyLocation({ lat, lon, label: 'Manual coordinates' }, 'Coordinates applied.');
+        locModal.classList.remove('open');
+      });
+
+      document.getElementById('reset-loc-btn').addEventListener('click', () => {
+        applyLocation({ ...DEFAULT_LOC }, 'Reset to Plymouth, NH.');
+        locModal.classList.remove('open');
+      });
+
+      // About modal
+      document.getElementById('about-btn').addEventListener('click', () => aboutModal.classList.add('open'));
+      document.getElementById('about-close-btn').addEventListener('click', () => aboutModal.classList.remove('open'));
+      aboutModal.addEventListener('click', (e) => { if (e.target === aboutModal) aboutModal.classList.remove('open'); });
+
+      // Secondary blocks toggle (mobile)
+      const secondaryBlocks = document.getElementById('secondary-blocks');
+      const secondaryToggle = document.getElementById('secondary-toggle');
+      const secondaryOpen = (() => {
+        try { return localStorage.getItem(SECONDARY_OPEN_KEY) === '1'; } catch { return false; }
+      })();
+      if (secondaryOpen) {
+        secondaryBlocks.classList.remove('collapsed');
+        secondaryToggle.setAttribute('aria-expanded', 'true');
+        document.getElementById('secondary-chev').textContent = '▴';
+      }
+      secondaryToggle.addEventListener('click', () => {
+        const open = secondaryBlocks.classList.toggle('collapsed') === false;
+        secondaryToggle.setAttribute('aria-expanded', String(open));
+        document.getElementById('secondary-chev').textContent = open ? '▴' : '▾';
+        try { localStorage.setItem(SECONDARY_OPEN_KEY, open ? '1' : '0'); } catch {}
+      });
+
+      // On desktop, never keep secondary collapsed visually via media query CSS only;
+      // ensure panels remain in DOM flow. CSS handles hide/show.
 
       const views = {
         cosmos: document.getElementById('view-cosmos'),
@@ -2132,11 +2391,15 @@
 
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('sw.js').catch(() => {});
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
         });
       }
 
       // Bootstrap
+      try {
+        if (!localStorage.getItem(LOC_ONBOARD_KEY)) locBanner.classList.add('show');
+      } catch {}
+      updateLocDetail();
       renderCosmos();
       setInterval(renderCosmos, 1000);
       renderPlanets();
