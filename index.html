@@ -1,0 +1,1951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Solis Noir — Cosmic &amp; Planetary Alignment Guide</title>
+
+  <!-- PWA & Mobile Metadata -->
+  <meta name="theme-color" content="#070709" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Solis Noir" />
+  <meta name="description" content="Solis Noir — offline cosmic, planetary, and universal forces alignment guide." />
+
+  <!-- Data-URI Favicon & Touch Icon (Eclipse Ring SVG) -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070709'/%3E%3Ccircle cx='32' cy='32' r='23' fill='none' stroke='%23D4AF37' stroke-width='1.5' opacity='0.45'/%3E%3Ccircle cx='32' cy='32' r='16' fill='%23F3E5AB'/%3E%3Ccircle cx='37' cy='28' r='14.5' fill='%23070709'/%3E%3C/svg%3E"
+  />
+  <link
+    rel="apple-touch-icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%23070709'/%3E%3Ccircle cx='90' cy='90' r='64' fill='none' stroke='%23D4AF37' stroke-width='3' opacity='0.45'/%3E%3Ccircle cx='90' cy='90' r='44' fill='%23F3E5AB'/%3E%3Ccircle cx='104' cy='79' r='40' fill='%23070709'/%3E%3C/svg%3E"
+  />
+
+  <!-- Inline Web App Manifest via Data URI -->
+  <link
+    rel="manifest"
+    href='data:application/manifest+json,{"name":"Solis Noir","short_name":"Solis Noir","start_url":".","display":"standalone","background_color":"#070709","theme_color":"#070709","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 180 180%27%3E%3Crect width=%27180%27 height=%27180%27 rx=%2740%27 fill=%27%23070709%27/%3E%3Ccircle cx=%2790%27 cy=%2790%27 r=%2764%27 fill=%27none%27 stroke=%27%23D4AF37%27 stroke-width=%273%27 opacity=%270.45%27/%3E%3Ccircle cx=%2790%27 cy=%2790%27 r=%2744%27 fill=%27%23F3E5AB%27/%3E%3Ccircle cx=%27104%27 cy=%2779%27 r=%2740%27 fill=%27%23070709%27/%3E%3C/svg%3E","sizes":"180x180","type":"image/svg+xml"}]}'
+  />
+
+  <style>
+    /* ============================================================
+       DESIGN TOKENS & RESET (Zero External Dependencies)
+    ============================================================ */
+    :root {
+      --bg: #070709;
+      --surface: #0E0E13;
+      --surface-elevated: #14141B;
+      --border: #1F1F28;
+      --border-gold: rgba(212, 175, 55, 0.28);
+      --gold: #D4AF37;
+      --gold-soft: #F3E5AB;
+      --gold-dim: #9E822A;
+      --ash: #8E8E9E;
+      --ivory: #F4F4F0;
+      --danger: #F87171;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-full: 9999px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-serif: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background-color: var(--bg);
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+      min-height: 100%;
+    }
+
+    /* Subtle custom scrollbars */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--gold-dim); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* ============================================================
+       LAYOUT SHELL & SAFE-AREA PADDING (Galaxy A17)
+    ============================================================ */
+    .app-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding-top: max(16px, env(safe-area-inset-top));
+      padding-bottom: calc(88px + env(safe-area-inset-bottom));
+      padding-left: max(16px, env(safe-area-inset-left));
+      padding-right: max(16px, env(safe-area-inset-right));
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+    }
+
+    .brand-eyebrow {
+      font-size: 9px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.85;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      background: linear-gradient(135deg, var(--gold-soft) 0%, var(--gold) 55%, var(--gold-dim) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--gold-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background-color 0.2s, transform 0.12s;
+    }
+
+    .icon-btn:hover { border-color: var(--border-gold); }
+    .icon-btn:active { transform: scale(0.95); }
+
+    /* ============================================================
+       CARDS, TYPOGRAPHY & BUTTONS
+    ============================================================ */
+    .card {
+      background: linear-gradient(165deg, rgba(20, 20, 27, 0.94) 0%, rgba(11, 11, 15, 0.98) 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .card-gold {
+      border-color: var(--border-gold);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(212, 175, 55, 0.14);
+    }
+
+    .eyebrow {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .gold-text {
+      background: linear-gradient(135deg, var(--gold-soft) 0%, var(--gold) 55%, var(--gold-dim) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .muted { color: var(--ash); }
+    .small { font-size: 12px; }
+    .xs { font-size: 11px; }
+
+    .btn-primary {
+      min-height: 46px;
+      width: 100%;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, #DFBE52 0%, var(--gold) 100%);
+      color: var(--bg);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.12s;
+    }
+    .btn-primary:active { transform: scale(0.985); opacity: 0.92; }
+
+    .btn-secondary {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-gold);
+      background: var(--surface);
+      color: var(--gold-soft);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+    .btn-secondary:hover { background: var(--surface-elevated); }
+
+    .btn-ghost {
+      min-height: 36px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--ash);
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .btn-ghost:hover { color: var(--ivory); border-color: var(--ash); }
+    .btn-ghost.danger:hover { color: var(--danger); border-color: rgba(248, 113, 113, 0.5); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ivory);
+    }
+    .pill-gold { border-color: var(--border-gold); color: var(--gold-soft); }
+    .pill-dim { color: var(--ash); }
+
+    /* ============================================================
+       TAB PANELS & TRANSITIONS
+    ============================================================ */
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    .tab-panel.active {
+      display: flex;
+      animation: panelIn 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes panelIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .spin-slow {
+      transform-origin: center;
+      animation: slowSpin 80s linear infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .spin-slow, .tab-panel.active { animation: none; opacity: 1; transform: none; }
+    }
+
+    /* ============================================================
+       TAB 1: COSMOS
+    ============================================================ */
+    .clock-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .live-time {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      color: var(--gold-soft);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .moon-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 14px 0 6px;
+      gap: 10px;
+    }
+
+    .moon-svg {
+      width: 176px;
+      height: 176px;
+      filter: drop-shadow(0 0 24px rgba(212, 175, 55, 0.14));
+    }
+
+    .moon-name {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-align: center;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .stat-box {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(165deg, rgba(20, 20, 27, 0.94), rgba(11, 11, 15, 0.98));
+      border: 1px solid var(--border);
+    }
+
+    .stat-value {
+      font-size: 18px;
+      font-weight: 600;
+      margin-top: 4px;
+      color: var(--ivory);
+    }
+
+    .stat-sub {
+      font-size: 11px;
+      color: var(--gold);
+      margin-top: 2px;
+    }
+
+    .countdown-bar {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--border);
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--gold-dim), var(--gold-soft));
+      transition: width 0.5s ease;
+    }
+
+    .timeline-list {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 300px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .timeline-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 12px;
+    }
+
+    .timeline-item.current {
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.11);
+      color: var(--gold-soft);
+      font-weight: 600;
+    }
+
+    .directive-item {
+      padding: 11px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      color: #DDDDE3;
+      line-height: 1.5;
+    }
+
+    .directive-label {
+      color: var(--gold);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    /* ============================================================
+       TAB 2: PLANETS & FILTERS
+    ============================================================ */
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .filter-pill {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ash);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .filter-pill.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--bg);
+    }
+
+    .input-field, .select-field, .textarea-field {
+      width: 100%;
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      padding: 10px 12px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .input-field:focus, .select-field:focus, .textarea-field:focus {
+      border-color: var(--gold);
+    }
+
+    .textarea-field {
+      resize: vertical;
+      min-height: 92px;
+      line-height: 1.5;
+    }
+
+    .planet-card {
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: linear-gradient(165deg, rgba(20, 20, 27, 0.94), rgba(11, 11, 15, 0.98));
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .planet-card.open { border-color: var(--border-gold); }
+
+    .planet-card-head {
+      width: 100%;
+      min-height: 64px;
+      padding: 12px 14px;
+      background: transparent;
+      border: none;
+      color: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .glyph-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--border-gold);
+      background: var(--bg);
+      color: var(--gold-soft);
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .planet-card-body {
+      display: none;
+      padding: 0 14px 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .planet-card.open .planet-card-body { display: block; }
+
+    .habit-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .habit-list li {
+      display: flex;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      color: #DDDDE3;
+    }
+
+    .chevron {
+      color: var(--gold);
+      font-size: 14px;
+      transition: transform 0.2s;
+      flex-shrink: 0;
+    }
+
+    .open .chevron { transform: rotate(180deg); }
+
+    /* ============================================================
+       TAB 3: ACCORDIONS
+    ============================================================ */
+    .accordion-item {
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: linear-gradient(165deg, rgba(20, 20, 27, 0.94), rgba(11, 11, 15, 0.98));
+      overflow: hidden;
+    }
+    .accordion-item.open { border-color: var(--border-gold); }
+
+    .accordion-head {
+      width: 100%;
+      min-height: 56px;
+      padding: 12px 14px;
+      background: transparent;
+      border: none;
+      color: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .accordion-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border-gold);
+      background: var(--bg);
+      color: var(--gold);
+      font-family: var(--font-serif);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .accordion-body {
+      display: none;
+      padding: 12px 14px 14px;
+      border-top: 1px solid var(--border);
+      background: rgba(7, 7, 9, 0.55);
+      font-size: 12.5px;
+      color: #D4D4DC;
+      line-height: 1.55;
+    }
+
+    .accordion-item.open .accordion-body { display: block; }
+
+    /* ============================================================
+       TAB 4: JOURNAL
+    ============================================================ */
+    .journal-actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .entry-card {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: linear-gradient(165deg, rgba(20, 20, 27, 0.94), rgba(11, 11, 15, 0.98));
+    }
+
+    .entry-text {
+      margin-top: 10px;
+      font-size: 13.5px;
+      color: var(--ivory);
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.55;
+    }
+
+    /* ============================================================
+       BOTTOM NAVIGATION BAR
+    ============================================================ */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: rgba(7, 7, 9, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding-top: 6px;
+      padding-bottom: max(8px, env(safe-area-inset-bottom));
+    }
+
+    .bottom-nav-inner {
+      max-width: 520px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 0 6px;
+    }
+
+    .nav-btn {
+      min-height: 52px;
+      border: none;
+      background: transparent;
+      color: var(--ash);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 12px;
+      transition: color 0.18s, background-color 0.18s;
+    }
+
+    .nav-btn.active {
+      color: var(--gold-soft);
+      background: rgba(212, 175, 55, 0.09);
+    }
+
+    .nav-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* ============================================================
+       SETTINGS MODAL (Sunrise / Sunset / Hemisphere)
+    ============================================================ */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px;
+      padding-bottom: max(16px, env(safe-area-inset-bottom));
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 480px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-gold);
+      background: var(--surface);
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+      animation: panelIn 180ms ease-out;
+    }
+
+    .toast {
+      position: fixed;
+      top: max(16px, env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      z-index: 70;
+      padding: 10px 16px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-gold);
+      background: #14141B;
+      color: var(--gold-soft);
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden { display: none !important; }
+    .mt-2 { margin-top: 8px; }
+    .mt-3 { margin-top: 12px; }
+    .mt-4 { margin-top: 16px; }
+    .flex-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .stack-sm { display: flex; flex-direction: column; gap: 8px; }
+    .stack-md { display: flex; flex-direction: column; gap: 12px; }
+  </style>
+</head>
+<body>
+
+  <div class="app-shell">
+    <!-- Persistent Header -->
+    <header class="app-header">
+      <div class="brand">
+        <svg class="brand-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <circle cx="20" cy="20" r="17" stroke="rgba(212,175,55,0.35)" stroke-width="1" />
+          <circle cx="20" cy="20" r="11.5" fill="#F3E5AB" />
+          <circle cx="23.2" cy="17.8" r="10.2" fill="#070709" />
+        </svg>
+        <div>
+          <p class="brand-eyebrow">Alignment Guide</p>
+          <h1 class="brand-title">Solis Noir</h1>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="pill pill-gold" title="Works 100% offline">Offline</span>
+        <button id="open-settings-btn" class="icon-btn" type="button" aria-label="Timing Settings" title="Sunrise, Sunset & Hemisphere">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33h.01a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82v.01a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ============================================================
+         TAB 1: COSMOS (Live Ephemeris & Timing)
+    ============================================================ -->
+    <main id="tab-cosmos" class="tab-panel active" aria-label="Cosmos Live Ephemeris">
+      <section class="card card-gold">
+        <div class="clock-row">
+          <div>
+            <p class="eyebrow">Local Chronology</p>
+            <p id="live-date" class="small mt-2" style="color: var(--ivory);">--</p>
+          </div>
+          <p id="live-time" class="live-time">--:--:--</p>
+        </div>
+
+        <div class="moon-stage">
+          <svg viewBox="0 0 180 180" class="moon-svg" aria-label="Current Moon Phase Diagram">
+            <defs>
+              <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="#D4AF37" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <circle cx="90" cy="90" r="84" fill="none" stroke="rgba(212,175,55,0.2)" stroke-width="1" stroke-dasharray="3 6" class="spin-slow" />
+            <circle cx="90" cy="90" r="70" fill="none" stroke="rgba(212,175,55,0.42)" stroke-width="1" />
+            <circle cx="90" cy="90" r="64" fill="url(#moonGlow)" />
+            <circle cx="90" cy="90" r="50" fill="#101016" stroke="rgba(212,175,55,0.6)" stroke-width="1.5" />
+            <path id="moon-lit-path" d="" fill="#F3E5AB" opacity="0.94" />
+          </svg>
+          <div>
+            <h2 id="moon-phase-name" class="moon-name gold-text">Calculating...</h2>
+            <p id="moon-phase-meta" class="small muted" style="text-align:center;">Illumination --% • Age -- days</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Planetary Day & Current Chaldean Hour -->
+      <section class="grid-2">
+        <div class="stat-box">
+          <p class="eyebrow">Day Ruler</p>
+          <p id="day-ruler-name" class="stat-value">--</p>
+          <p id="day-ruler-sub" class="stat-sub">--</p>
+        </div>
+        <div class="stat-box">
+          <p class="eyebrow">Planetary Hour</p>
+          <p id="hour-ruler-name" class="stat-value">--</p>
+          <p id="hour-ruler-sub" class="stat-sub">--</p>
+        </div>
+      </section>
+
+      <!-- Transition Countdown & Expandable 24-Hour Sequence -->
+      <section class="card">
+        <div class="flex-between">
+          <span class="eyebrow">Chaldean Hour Flow</span>
+          <span id="sun-model-badge" class="pill pill-dim">6:00 – 18:00</span>
+        </div>
+
+        <div class="countdown-bar">
+          <span id="hour-countdown-text" style="color: var(--ivory);">Calculating...</span>
+          <span id="hour-next-pill" class="pill pill-gold">Next: --</span>
+        </div>
+        <div class="progress-track">
+          <div id="hour-progress-fill" class="progress-fill" style="width: 0%;"></div>
+        </div>
+
+        <button id="toggle-timeline-btn" type="button" class="btn-secondary mt-3" style="width: 100%;">
+          <span>Show Today's 24-Hour Sequence</span>
+          <span id="timeline-chevron">▾</span>
+        </button>
+
+        <div id="timeline-container" class="timeline-list hidden"></div>
+      </section>
+
+      <!-- Solar Season / Solstice Progress -->
+      <section class="card">
+        <div class="flex-between">
+          <div>
+            <p class="eyebrow">Solar Season</p>
+            <p id="season-name" class="stat-value" style="font-size: 16px;">--</p>
+          </div>
+          <span id="season-hemisphere-pill" class="pill pill-gold">North</span>
+        </div>
+        <p id="season-meta" class="small muted mt-2">--</p>
+        <div class="progress-track">
+          <div id="season-progress-fill" class="progress-fill" style="width: 0%;"></div>
+        </div>
+      </section>
+
+      <!-- Daily Alignment Directive -->
+      <section class="card card-gold">
+        <div class="flex-between">
+          <h3 class="eyebrow">Daily Alignment Directive</h3>
+          <span id="directive-arc-pill" class="pill pill-dim">--</span>
+        </div>
+        <p id="daily-directive" class="mt-3" style="font-size: 13.5px; color: var(--ivory); line-height: 1.55;">--</p>
+        <div class="stack-sm mt-3">
+          <div class="directive-item">
+            <span class="directive-label">Mindset</span>
+            <span id="daily-mindset">--</span>
+          </div>
+          <div class="directive-item">
+            <span class="directive-label">Lunar Cadence</span>
+            <span id="daily-moon-tip">--</span>
+          </div>
+          <div class="directive-item">
+            <span class="directive-label">Current Hour Focus</span>
+            <span id="daily-hour-tip">--</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============================================================
+         TAB 2: PLANETS (Complete Living Guide & Encyclopedia)
+    ============================================================ -->
+    <section id="tab-planets" class="tab-panel" aria-label="Planets Encyclopedia and Living Guide">
+      <div>
+        <p class="eyebrow">Living Encyclopedia</p>
+        <p class="small muted mt-2">Tap any body to explore its orbital reality, archetype, practical daily habits, and shadow patterns.</p>
+      </div>
+
+      <!-- Filter Pills -->
+      <div id="planet-filters" class="filter-row no-scrollbar" role="tablist" aria-label="Planet Categories">
+        <button type="button" class="filter-pill active" data-filter="all">All (11)</button>
+        <button type="button" class="filter-pill" data-filter="classical">Classical (7)</button>
+        <button type="button" class="filter-pill" data-filter="outer">Outer (3)</button>
+        <button type="button" class="filter-pill" data-filter="nodes">Nodes &amp; Eclipses</button>
+      </div>
+
+      <!-- Search -->
+      <input
+        id="planet-search"
+        type="search"
+        class="input-field"
+        placeholder="Search planets, archetypes, or habits (e.g., Saturn, focus)..."
+        aria-label="Search planets and concepts"
+      />
+
+      <!-- Interactive Expandable Cards -->
+      <div id="planet-list" class="stack-md"></div>
+    </section>
+
+    <!-- ============================================================
+         TAB 3: FORCES (Universal Rhythms & Hermetic Principles)
+    ============================================================ -->
+    <section id="tab-forces" class="tab-panel" aria-label="Universal Rhythms and Hermetic Principles">
+      <div>
+        <p class="eyebrow">Section A — Natural &amp; Cosmic Cycles</p>
+        <p class="small muted mt-2">Grounded rhythms governing focus, sleep, tides, and seasonal energy.</p>
+      </div>
+      <div id="rhythms-list" class="stack-sm"></div>
+
+      <div class="mt-3">
+        <p class="eyebrow">Section B — The 7 Hermetic Principles</p>
+        <p class="small muted mt-2">Classical mental laws paired with a one-sentence practical application.</p>
+      </div>
+      <div id="hermetic-list" class="stack-sm"></div>
+    </section>
+
+    <!-- ============================================================
+         TAB 4: JOURNAL (Offline Field Notes with Data Control)
+    ============================================================ -->
+    <section id="tab-journal" class="tab-panel" aria-label="Journal Field Notes">
+      <div class="card card-gold">
+        <div class="flex-between">
+          <div>
+            <p class="eyebrow">Field Notes &amp; Check-In</p>
+            <p class="xs muted mt-2">Auto-tagged with live Moon Phase, Day Ruler &amp; Planetary Hour.</p>
+          </div>
+          <span id="journal-count" class="pill pill-gold">0</span>
+        </div>
+
+        <!-- Live Auto-Tags Preview -->
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:12px;">
+          <span id="tag-moon" class="pill pill-gold">Moon: --</span>
+          <span id="tag-day" class="pill">Day: --</span>
+          <span id="tag-hour" class="pill pill-dim">Hour: --</span>
+        </div>
+
+        <form id="journal-form" class="stack-sm mt-3">
+          <div>
+            <label for="journal-mood" class="xs muted" style="display:block; margin-bottom:4px; text-transform:uppercase; letter-spacing:0.12em;">Alignment Tag</label>
+            <select id="journal-mood" class="select-field">
+              <option value="Aligned">Aligned</option>
+              <option value="Observing">Observing</option>
+              <option value="Friction">Friction</option>
+              <option value="Breakthrough">Breakthrough</option>
+              <option value="Resting">Resting</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="journal-input" class="xs muted" style="display:block; margin-bottom:4px; text-transform:uppercase; letter-spacing:0.12em;">Reflection</label>
+            <textarea
+              id="journal-input"
+              class="textarea-field"
+              maxlength="1200"
+              placeholder="Track your sleep, energy, focus, or patterns alongside today's planetary rhythm..."
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary">Save Field Note</button>
+        </form>
+      </div>
+
+      <!-- Search / Filter & Backup Controls -->
+      <div class="card">
+        <div class="stack-sm">
+          <div class="grid-2">
+            <input id="journal-search" type="search" class="input-field" placeholder="Search notes..." aria-label="Search journal notes" />
+            <select id="journal-filter-day" class="select-field" aria-label="Filter by planetary day">
+              <option value="all">All Days</option>
+              <option value="Sun">Sun Day</option>
+              <option value="Moon">Moon Day</option>
+              <option value="Mars">Mars Day</option>
+              <option value="Mercury">Mercury Day</option>
+              <option value="Jupiter">Jupiter Day</option>
+              <option value="Venus">Venus Day</option>
+              <option value="Saturn">Saturn Day</option>
+            </select>
+          </div>
+          <div class="journal-actions-row">
+            <button id="export-btn" type="button" class="btn-secondary">Export JSON</button>
+            <button id="import-btn" type="button" class="btn-secondary">Import JSON</button>
+            <input id="import-file-input" type="file" accept="application/json,.json" class="hidden" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Saved Entries -->
+      <div id="journal-list" class="stack-md"></div>
+    </section>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="Primary Navigation">
+    <div class="bottom-nav-inner">
+      <button type="button" class="nav-btn active" data-tab="cosmos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="6" />
+          <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" stroke-linecap="round" />
+        </svg>
+        <span>Cosmos</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="planets">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="5" />
+          <ellipse cx="12" cy="12" rx="10" ry="3.8" transform="rotate(-20 12 12)" />
+        </svg>
+        <span>Planets</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="forces">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M12 3l8 16H4L12 3z" stroke-linejoin="round" />
+          <circle cx="12" cy="14" r="2.2" />
+        </svg>
+        <span>Forces</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="journal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3V4z" />
+          <path d="M9 9h6M9 13h6" stroke-linecap="round" />
+        </svg>
+        <span>Journal</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-sheet">
+      <div class="flex-between">
+        <div>
+          <p class="eyebrow">Local Ephemeris Settings</p>
+          <h2 id="settings-title" style="font-size: 18px; margin-top: 2px;">Solar Timing</h2>
+        </div>
+        <button id="close-settings-btn" type="button" class="btn-ghost">Close</button>
+      </div>
+      <p class="xs muted mt-2">Adjust sunrise/sunset for seasonal Chaldean planetary hours. Stored offline on your device.</p>
+
+      <div class="stack-sm mt-4">
+        <div class="grid-2">
+          <div>
+            <label for="setting-sunrise" class="xs muted" style="display:block; margin-bottom:4px;">Sunrise Hour (0–11)</label>
+            <input id="setting-sunrise" type="number" min="3" max="10" step="1" class="input-field" />
+          </div>
+          <div>
+            <label for="setting-sunset" class="xs muted" style="display:block; margin-bottom:4px;">Sunset Hour (13–23)</label>
+            <input id="setting-sunset" type="number" min="15" max="22" step="1" class="input-field" />
+          </div>
+        </div>
+        <div>
+          <label for="setting-hemisphere" class="xs muted" style="display:block; margin-bottom:4px;">Hemisphere (Seasons)</label>
+          <select id="setting-hemisphere" class="select-field">
+            <option value="north">Northern Hemisphere</option>
+            <option value="south">Southern Hemisphere</option>
+          </select>
+        </div>
+        <button id="save-settings-btn" type="button" class="btn-primary mt-2">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ============================================================
+      // UTILITIES & SAFE ESCAPING
+      // ============================================================
+      const STORAGE_JOURNAL_KEY = 'solis_noir_journal_v3';
+      const STORAGE_SETTINGS_KEY = 'solis_noir_settings_v1';
+
+      function escapeHTML(str) {
+        const div = document.createElement('div');
+        div.textContent = String(str ?? '');
+        return div.innerHTML;
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+      }
+
+      function loadJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch {
+          return fallback;
+        }
+      }
+
+      function saveJSON(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+          return true;
+        } catch {
+          showToast('Storage unavailable right now.');
+          return false;
+        }
+      }
+
+      // Default User Settings
+      let settings = Object.assign(
+        { sunriseHour: 6, sunsetHour: 18, hemisphere: 'north' },
+        loadJSON(STORAGE_SETTINGS_KEY, {})
+      );
+
+      // ============================================================
+      // 1. COSMOS: LUNAR, CHALDEAN HOURS & SEASONS
+      // ============================================================
+      const CHALDEAN_ORDER = ['Saturn', 'Jupiter', 'Mars', 'Sun', 'Venus', 'Mercury', 'Moon'];
+      const DAY_RULERS = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn'];
+      const PLANET_GLYPHS = {
+        Sun: '☉', Moon: '☽', Mercury: '☿', Venus: '♀', Mars: '♂', Jupiter: '♃', Saturn: '♄'
+      };
+
+      const DAY_DIRECTIVES = {
+        Sun: {
+          directive: 'Step into clarity and visible ownership. Align your work with natural daylight, keep your focus singular, and lead without ego.',
+          mindset: 'Vitality, purpose, and calm self-respect.'
+        },
+        Moon: {
+          directive: 'Respect your emotional baseline, sleep, and home environment. Observe patterns quietly before forcing major decisions.',
+          mindset: 'Receptive, intuitive, and adaptable like tidewater.'
+        },
+        Mars: {
+          directive: 'Channel raw drive into decisive action and physical movement. Tackle the task you have been avoiding, then cool down cleanly.',
+          mindset: 'Courageous, direct, and disciplined with your temper.'
+        },
+        Mercury: {
+          directive: 'Favor writing, planning, learning, and clear conversation. Refine your systems, double-check details, and cut mental noise.',
+          mindset: 'Curious, agile, and precise in speech and thought.'
+        },
+        Jupiter: {
+          directive: 'Expand your perspective through study, strategy, or mentorship. Think long-term while keeping promises realistic.',
+          mindset: 'Optimistic, fair-minded, and anchored in wisdom.'
+        },
+        Venus: {
+          directive: 'Cultivate harmony, beauty, and meaningful connection. Invest time in craft, relationships, and restorative calm.',
+          mindset: 'Gracious, appreciative, and magnetically steady.'
+        },
+        Saturn: {
+          directive: 'Build structure, honor commitments, and trim excess. Focus on durable habits, patience, and finishing what you started.',
+          mindset: 'Stoic, accountable, and respectful of time.'
+        }
+      };
+
+      const HOUR_FOCUS = {
+        Sun: 'Bold decisions, visibility, and setting clear intentions.',
+        Moon: 'Rest, reflection, domestic tasks, and quiet observation.',
+        Mars: 'Physical training, hard errands, and breaking inertia.',
+        Mercury: 'Messages, writing, coding, study, and logistics.',
+        Jupiter: 'Big-picture planning, teaching, and generous outreach.',
+        Venus: 'Art, design, socializing, reconciliation, and calm.',
+        Saturn: 'Deep work, budgeting, organizing, and firm boundaries.'
+      };
+
+      const MOON_GUIDANCE = {
+        'New Moon': 'Seed quiet intentions. Conserve energy and sketch the next 29-day arc.',
+        'Waxing Crescent': 'Build fragile momentum with small, repeatable first steps.',
+        'First Quarter': 'Push through friction. Adjust course and commit to execution.',
+        'Waxing Gibbous': 'Refine details, review progress, and prepare for culmination.',
+        'Full Moon': 'Peak illumination. Celebrate results, release tension, and prioritize sleep.',
+        'Waning Gibbous': 'Share what you learned, express gratitude, and simplify.',
+        'Last Quarter': 'Prune dead weight, forgive, and close open loops.',
+        'Waning Crescent': 'Deep rest, solitude, and nervous-system reset before renewal.'
+      };
+
+      function getMoonArc(phaseName) {
+        if (phaseName === 'New Moon') return 'Seed / Rest';
+        if (phaseName === 'Full Moon') return 'Culminate / Illuminate';
+        return phaseName.startsWith('Waxing') || phaseName === 'First Quarter'
+          ? 'Build / Initiate'
+          : 'Release / Refine';
+      }
+
+      function getMoonPhaseInfo(date) {
+        const synodic = 29.53058867;
+        // Julian-equivalent UTC reference New Moon: 2000-01-06 18:14:00 UTC
+        const refMs = Date.UTC(2000, 0, 6, 18, 14, 0);
+        const daysSince = (date.getTime() - refMs) / 86400000;
+        const age = ((daysSince % synodic) + synodic) % synodic;
+        const phase = age / synodic; // 0..1
+        const illumination = Math.round(((1 - Math.cos(phase * 2 * Math.PI)) / 2) * 100);
+
+        let name = 'New Moon';
+        if (age < 1.84566 || age >= 27.68493) name = age >= 27.68493 ? 'Waning Crescent' : 'New Moon';
+        else if (age < 5.53699) name = 'Waxing Crescent';
+        else if (age < 9.22831) name = 'First Quarter';
+        else if (age < 12.91963) name = 'Waxing Gibbous';
+        else if (age < 16.61096) name = 'Full Moon';
+        else if (age < 20.30228) name = 'Waning Gibbous';
+        else if (age < 23.99361) name = 'Last Quarter';
+        else name = 'Waning Crescent';
+
+        return { age, phase, illumination, name };
+      }
+
+      function buildMoonSvgPath(phase) {
+        const cx = 90, cy = 90, r = 50;
+        if (phase <= 0.015 || phase >= 0.985) return '';
+        if (Math.abs(phase - 0.5) < 0.015) {
+          return `M ${cx} ${cy - r} A ${r} ${r} 0 1 1 ${cx} ${cy + r} A ${r} ${r} 0 1 1 ${cx} ${cy - r}`;
+        }
+        const isWaxing = phase < 0.5;
+        const rx = Math.abs(Math.cos(phase * 2 * Math.PI)) * r;
+        if (isWaxing) {
+          const sweepInner = phase < 0.25 ? 0 : 1;
+          return `M ${cx} ${cy - r} A ${r} ${r} 0 0 1 ${cx} ${cy + r} A ${rx} ${r} 0 0 ${sweepInner} ${cx} ${cy - r}`;
+        }
+        const sweepInner = phase < 0.75 ? 1 : 0;
+        return `M ${cx} ${cy - r} A ${r} ${r} 0 0 0 ${cx} ${cy + r} A ${rx} ${r} 0 0 ${sweepInner} ${cx} ${cy - r}`;
+      }
+
+      function formatClock(ms) {
+        const d = new Date(ms);
+        return d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit', hour12: false });
+      }
+
+      function computePlanetaryHours(date) {
+        const sunriseH = Number(settings.sunriseHour) || 6;
+        const sunsetH = Number(settings.sunsetHour) || 18;
+
+        const nowMs = date.getTime();
+        const sunriseToday = new Date(date.getFullYear(), date.getMonth(), date.getDate(), sunriseH, 0, 0, 0).getTime();
+
+        // Planetary day starts at sunrise
+        let dayStartMs = sunriseToday;
+        if (nowMs < sunriseToday) {
+          dayStartMs = sunriseToday - 86400000;
+        }
+        const dayStartDate = new Date(dayStartMs);
+        const dayRuler = DAY_RULERS[dayStartDate.getDay()];
+
+        const dayDurationMs = (sunsetH - sunriseH) * 3600000;
+        const nightDurationMs = 86400000 - dayDurationMs;
+        const dayHourLen = dayDurationMs / 12;
+        const nightHourLen = nightDurationMs / 12;
+
+        const startIdx = CHALDEAN_ORDER.indexOf(dayRuler);
+        const sequence = [];
+
+        for (let i = 0; i < 24; i++) {
+          const isDay = i < 12;
+          const hStart = isDay
+            ? dayStartMs + i * dayHourLen
+            : dayStartMs + dayDurationMs + (i - 12) * nightHourLen;
+          const hEnd = hStart + (isDay ? dayHourLen : nightHourLen);
+          const ruler = CHALDEAN_ORDER[(startIdx + i) % 7];
+          const isCurrent = nowMs >= hStart && nowMs < hEnd;
+          sequence.push({ index: i + 1, isDay, ruler, startMs: hStart, endMs: hEnd, isCurrent });
+        }
+
+        const current = sequence.find((h) => h.isCurrent) || sequence[0];
+        const next = sequence[current.index % 24];
+        const remainingMs = Math.max(0, current.endMs - nowMs);
+        const progressPct = Math.min(100, Math.max(0, ((nowMs - current.startMs) / (current.endMs - current.startMs)) * 100));
+
+        return { dayRuler, current, next, remainingMs, progressPct, sequence };
+      }
+
+      function computeSeasonInfo(date) {
+        const y = date.getFullYear();
+        const isSouth = settings.hemisphere === 'south';
+        const events = [
+          { name: isSouth ? 'Autumn Equinox' : 'Spring Equinox', date: new Date(y, 2, 20), season: isSouth ? 'Autumn' : 'Spring' },
+          { name: isSouth ? 'Winter Solstice' : 'Summer Solstice', date: new Date(y, 5, 21), season: isSouth ? 'Winter' : 'Summer' },
+          { name: isSouth ? 'Spring Equinox' : 'Autumn Equinox', date: new Date(y, 8, 22), season: isSouth ? 'Spring' : 'Autumn' },
+          { name: isSouth ? 'Summer Solstice' : 'Winter Solstice', date: new Date(y, 11, 21), season: isSouth ? 'Summer' : 'Winter' },
+        ];
+
+        const nowMs = date.getTime();
+        let prev = { name: isSouth ? 'Summer Solstice' : 'Winter Solstice', date: new Date(y - 1, 11, 21), season: isSouth ? 'Summer' : 'Winter' };
+        let next = { name: isSouth ? 'Autumn Equinox' : 'Spring Equinox', date: new Date(y + 1, 2, 20), season: isSouth ? 'Autumn' : 'Spring' };
+
+        for (let i = 0; i < events.length; i++) {
+          if (events[i].date.getTime() <= nowMs) {
+            prev = events[i];
+          } else {
+            next = events[i];
+            break;
+          }
+        }
+
+        const daysUntil = Math.max(0, Math.ceil((next.date.getTime() - nowMs) / 86400000));
+        const pct = Math.min(100, Math.max(0, ((nowMs - prev.date.getTime()) / (next.date.getTime() - prev.date.getTime())) * 100));
+
+        return {
+          season: prev.season,
+          nextName: next.name,
+          daysUntil,
+          pct,
+          hemisphereLabel: isSouth ? 'South' : 'North'
+        };
+      }
+
+      let liveSnapshot = { moon: 'New Moon', illumination: 0, dayRuler: 'Sun', hourRuler: 'Sun' };
+      let lastRenderedHourIndex = -1;
+
+      function updateCosmos() {
+        const now = new Date();
+        document.getElementById('live-date').textContent = now.toLocaleDateString(undefined, {
+          weekday: 'long', month: 'short', day: 'numeric', year: 'numeric'
+        });
+        document.getElementById('live-time').textContent = now.toLocaleTimeString(undefined, {
+          hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+        });
+
+        // Moon
+        const moon = getMoonPhaseInfo(now);
+        document.getElementById('moon-phase-name').textContent = moon.name;
+        document.getElementById('moon-phase-meta').textContent = `Illumination ${moon.illumination}% • Age ${moon.age.toFixed(1)} days`;
+        document.getElementById('moon-lit-path').setAttribute('d', buildMoonSvgPath(moon.phase));
+
+        // Planetary Hours
+        const p = computePlanetaryHours(now);
+        document.getElementById('day-ruler-name').textContent = p.dayRuler;
+        document.getElementById('day-ruler-sub').textContent = `${PLANET_GLYPHS[p.dayRuler]} Planetary Day`;
+        document.getElementById('hour-ruler-name').textContent = p.current.ruler;
+        document.getElementById('hour-ruler-sub').textContent = `${PLANET_GLYPHS[p.current.ruler]} ${p.current.isDay ? 'Day' : 'Night'} Hr ${p.current.index}/24`;
+        document.getElementById('sun-model-badge').textContent = `${String(settings.sunriseHour).padStart(2, '0')}:00 – ${String(settings.sunsetHour).padStart(2, '0')}:00`;
+
+        const minsLeft = Math.floor(p.remainingMs / 60000);
+        const secsLeft = Math.floor((p.remainingMs % 60000) / 1000);
+        document.getElementById('hour-countdown-text').textContent =
+          minsLeft > 0 ? `${minsLeft}m ${secsLeft}s left in ${p.current.ruler}` : `${secsLeft}s left in ${p.current.ruler}`;
+        document.getElementById('hour-next-pill').textContent = `Next: ${PLANET_GLYPHS[p.next.ruler]} ${p.next.ruler}`;
+        document.getElementById('hour-progress-fill').style.width = `${p.progressPct.toFixed(1)}%`;
+
+        // Rebuild timeline only when hour changes or first load
+        if (lastRenderedHourIndex !== p.current.index) {
+          lastRenderedHourIndex = p.current.index;
+          const tl = document.getElementById('timeline-container');
+          tl.innerHTML = p.sequence.map((h) => `
+            <div class="timeline-item ${h.isCurrent ? 'current' : ''}">
+              <span>${h.isCurrent ? '▸ ' : ''}${PLANET_GLYPHS[h.ruler]} ${h.ruler} <span class="muted xs">(${h.isDay ? 'Day' : 'Night'})</span></span>
+              <span style="font-family:var(--font-mono); font-size:11px;">${formatClock(h.startMs)} – ${formatClock(h.endMs)}</span>
+            </div>
+          `).join('');
+        }
+
+        // Season
+        const season = computeSeasonInfo(now);
+        document.getElementById('season-name').textContent = season.season;
+        document.getElementById('season-hemisphere-pill').textContent = season.hemisphereLabel;
+        document.getElementById('season-meta').textContent = `${season.daysUntil} day${season.daysUntil === 1 ? '' : 's'} until ${season.nextName} (${Math.round(season.pct)}% through season)`;
+        document.getElementById('season-progress-fill').style.width = `${season.pct.toFixed(1)}%`;
+
+        // Directive
+        const dInfo = DAY_DIRECTIVES[p.dayRuler];
+        document.getElementById('directive-arc-pill').textContent = getMoonArc(moon.name);
+        document.getElementById('daily-directive').textContent = dInfo.directive;
+        document.getElementById('daily-mindset').textContent = dInfo.mindset;
+        document.getElementById('daily-moon-tip').textContent = MOON_GUIDANCE[moon.name];
+        document.getElementById('daily-hour-tip').textContent = HOUR_FOCUS[p.current.ruler];
+
+        // Live Snapshot for Journal Auto-Tags
+        liveSnapshot = {
+          moon: `${moon.name} (${moon.illumination}%)`,
+          dayRuler: p.dayRuler,
+          hourRuler: p.current.ruler
+        };
+        document.getElementById('tag-moon').textContent = `Moon: ${liveSnapshot.moon}`;
+        document.getElementById('tag-day').textContent = `Day: ${p.dayRuler}`;
+        document.getElementById('tag-hour').textContent = `Hour: ${p.current.ruler}`;
+      }
+
+      document.getElementById('toggle-timeline-btn').addEventListener('click', () => {
+        const container = document.getElementById('timeline-container');
+        const hidden = container.classList.toggle('hidden');
+        document.getElementById('timeline-chevron').textContent = hidden ? '▾' : '▴';
+        document.querySelector('#toggle-timeline-btn span').textContent =
+          hidden ? "Show Today's 24-Hour Sequence" : "Hide Today's 24-Hour Sequence";
+      });
+
+      // ============================================================
+      // 2. PLANETS ENCYCLOPEDIA
+      // ============================================================
+      const PLANETS_DATA = [
+        {
+          id: 'sun', category: 'classical', name: 'Sun', glyph: '☉',
+          type: 'Classical Luminary • Solar Star',
+          orbit: '365.25 days (Earth)', ruler: 'Sunday',
+          archetype: 'Vitality, Sovereign Identity, Clarity & Life-Force',
+          habits: [
+            'View 10–15 minutes of outdoor morning sunlight to anchor cortisol and melatonin.',
+            'Choose one unmistakable priority daily instead of scattering your energy.',
+            'Act transparently: say what you mean and stand behind your word.'
+          ],
+          shadow: 'Pride, burnout from over-extending, validation-seeking, or rigid refusal to listen.',
+          timing: 'Sundays, solar noon, and leadership or creative launches.'
+        },
+        {
+          id: 'moon', category: 'classical', name: 'Moon', glyph: '☽',
+          type: 'Classical Luminary • Earth Satellite',
+          orbit: '29.53 days (Synodic)', ruler: 'Monday',
+          archetype: 'Emotion, Memory, Rhythm, Recovery & Instinct',
+          habits: [
+            'Dim overhead lights 60 minutes before sleep to honor dark cycles.',
+            'Track energy shifts between New and Full Moon weeks to learn your personal tide.',
+            'Name your emotional state plainly before replying to stressful messages.'
+          ],
+          shadow: 'Mood swings, clinging to past comfort, avoidance, or emotional reactivity.',
+          timing: 'Mondays, evenings, home restoration, journaling, and deep recovery.'
+        },
+        {
+          id: 'mercury', category: 'classical', name: 'Mercury', glyph: '☿',
+          type: 'Classical Inner Planet',
+          orbit: '88 Earth days', ruler: 'Wednesday',
+          archetype: 'Mind, Language, Trade, Precision & Perception',
+          habits: [
+            'Write things down daily to free working memory and sharpen logic.',
+            'Double-check details, schedules, and messages before sending.',
+            'Study one new concept or skill each day to keep your mind agile.'
+          ],
+          shadow: 'Overthinking, anxiety, gossip, scattered multitasking, or slick dishonesty.',
+          timing: 'Wednesdays, early mornings, writing, coding, study, and negotiations.'
+        },
+        {
+          id: 'venus', category: 'classical', name: 'Venus', glyph: '♀',
+          type: 'Classical Inner Planet',
+          orbit: '225 Earth days', ruler: 'Friday',
+          archetype: 'Harmony, Attraction, Value, Craft & Restoration',
+          habits: [
+            'Keep your immediate workspace calm, clean, and visually intentional.',
+            'Express sincere appreciation to one person you value each day.',
+            'Balance hard effort with real restoration: music, good food, and nature.'
+          ],
+          shadow: 'People-pleasing, complacency, over-indulgence, or avoiding necessary conflict.',
+          timing: 'Fridays, dusk/golden hour, design, art, finances, and relationships.'
+        },
+        {
+          id: 'mars', category: 'classical', name: 'Mars', glyph: '♂',
+          type: 'Classical Inner Planet',
+          orbit: '687 Earth days', ruler: 'Tuesday',
+          archetype: 'Drive, Courage, Boundaries, Friction & Action',
+          habits: [
+            'Train your body regularly to metabolize stagnant stress hormones.',
+            'Attack the hardest task first so momentum carries the rest of the day.',
+            'Set direct, calm boundaries early instead of letting resentment build.'
+          ],
+          shadow: 'Anger, impulsiveness, picking unnecessary fights, or chronic impatience.',
+          timing: 'Tuesdays, workouts, decisive action, clearing backlogs, and hard talks.'
+        },
+        {
+          id: 'jupiter', category: 'classical', name: 'Jupiter', glyph: '♃',
+          type: 'Classical Gas Giant',
+          orbit: '11.86 Earth years', ruler: 'Thursday',
+          archetype: 'Growth, Wisdom, Meaning, Abundance & Perspective',
+          habits: [
+            'Read beyond your immediate niche to build sound judgment.',
+            'Share useful knowledge or mentor someone without keeping score.',
+            'Zoom out when frustrated: ask whether the issue will matter in a year.'
+          ],
+          shadow: 'Over-promising, excess, arrogance, dogma, or ignoring practical details.',
+          timing: 'Thursdays, strategic planning, education, travel, and big-picture vision.'
+        },
+        {
+          id: 'saturn', category: 'classical', name: 'Saturn', glyph: '♄',
+          type: 'Classical Ringed Giant',
+          orbit: '29.45 Earth years', ruler: 'Saturday',
+          archetype: 'Structure, Time, Mastery, Duty & Limits',
+          habits: [
+            'Use time-blocks and non-negotiable routines so systems beat fleeting mood.',
+            'Embrace delayed gratification: small daily reps compound into mastery.',
+            'Take full ownership of mistakes and fix the underlying system.'
+          ],
+          shadow: 'Pessimism, harsh self-criticism, rigidity, fear of failure, or coldness.',
+          timing: 'Saturdays, budgeting, long-term foundations, decluttering, and deep work.'
+        },
+        {
+          id: 'uranus', category: 'outer', name: 'Uranus', glyph: '♅',
+          type: 'Outer Ice Giant',
+          orbit: '84 Earth years', ruler: 'Generational Cycle',
+          archetype: 'Innovation, Disruption, Liberation & Awakening',
+          habits: [
+            'Audit stale routines every season and test simpler, smarter methods.',
+            'Stay curious when sudden disruptions happen—they clear space for upgrades.',
+            'Value authentic individuality over blindly copying crowd norms.'
+          ],
+          shadow: 'Rebellion without purpose, unpredictability, detachment, or restlessness.',
+          timing: 'Breakthrough brainstorming, tech upgrades, and breaking stale loops.'
+        },
+        {
+          id: 'neptune', category: 'outer', name: 'Neptune', glyph: '♆',
+          type: 'Outer Ice Giant',
+          orbit: '164.8 Earth years', ruler: 'Generational Cycle',
+          archetype: 'Imagination, Empathy, Silence & Dissolution',
+          habits: [
+            'Protect daily quiet time away from screens so intuition can surface.',
+            'Practice grounded compassion—support others without losing your center.',
+            'Pair big visions with concrete reality checks so dreams become real work.'
+          ],
+          shadow: 'Escapism, confusion, gullibility, martyrdom, or foggy avoidance.',
+          timing: 'Creative writing, music, meditation, forgiveness, and dream logs.'
+        },
+        {
+          id: 'pluto', category: 'outer', name: 'Pluto', glyph: '♇',
+          type: 'Kuiper Belt Dwarf Planet',
+          orbit: '248 Earth years', ruler: 'Generational Cycle',
+          archetype: 'Transformation, Depth, Shadow Work & Renewal',
+          habits: [
+            'Release habits, roles, or grudges cleanly once they have run their course.',
+            'Face uncomfortable truths early instead of burying them.',
+            'Channel intensity into deep mastery rather than trying to control others.'
+          ],
+          shadow: 'Obsession, power struggles, secrecy, paranoia, or clinging past the ending.',
+          timing: 'Major life resets, deep research, therapy, and shedding old chapters.'
+        },
+        {
+          id: 'nodes', category: 'nodes', name: 'Nodes & Eclipses', glyph: '☊',
+          type: 'Orbital Intersection Geometry',
+          orbit: '18.6 yr Nodal • ~173d Season', ruler: 'Eclipse Windows',
+          archetype: 'Turning Points, Course Corrections & Alignment Pivots',
+          habits: [
+            'Pause before making impulsive permanent choices during high-emotion windows.',
+            'Notice unexpected endings or invitations—they highlight misalignment.',
+            'Anchor in basics: hydration, steady sleep, and honest reflection.'
+          ],
+          shadow: 'Catastrophizing, panic, forcing outcomes, or ignoring clear feedback.',
+          timing: 'Seasonal reviews, resetting direction, and releasing outdated commitments.'
+        }
+      ];
+
+      let activePlanetFilter = 'all';
+      let planetSearchQuery = '';
+      let openPlanetIds = new Set(['sun']);
+
+      function renderPlanets() {
+        const list = document.getElementById('planet-list');
+        const q = planetSearchQuery.trim().toLowerCase();
+        const filtered = PLANETS_DATA.filter((p) => {
+          const catMatch = activePlanetFilter === 'all' || p.category === activePlanetFilter;
+          if (!catMatch) return false;
+          if (!q) return true;
+          const hay = `${p.name} ${p.type} ${p.archetype} ${p.habits.join(' ')} ${p.shadow} ${p.timing}`.toLowerCase();
+          return hay.includes(q);
+        });
+
+        if (filtered.length === 0) {
+          list.innerHTML = `<div class="card" style="text-align:center;"><p class="small muted">No matching celestial bodies found.</p></div>`;
+          return;
+        }
+
+        list.innerHTML = filtered.map((p) => {
+          const isOpen = openPlanetIds.has(p.id);
+          return `
+            <article class="planet-card ${isOpen ? 'open' : ''}" data-planet-id="${p.id}">
+              <button type="button" class="planet-card-head" aria-expanded="${isOpen}">
+                <div style="display:flex; align-items:center; gap:12px; min-width:0;">
+                  <div class="glyph-badge">${p.glyph}</div>
+                  <div style="min-width:0;">
+                    <p style="font-size:16px; font-weight:600; color:var(--ivory);">${p.name}</p>
+                    <p class="xs muted" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${p.type} • ${p.ruler}</p>
+                  </div>
+                </div>
+                <span class="chevron">▾</span>
+              </button>
+              <div class="planet-card-body">
+                <div class="grid-2 mt-3">
+                  <div class="directive-item"><span class="directive-label">Orbital Cycle</span>${p.orbit}</div>
+                  <div class="directive-item"><span class="directive-label">Day / Resonance</span>${p.ruler}</div>
+                </div>
+                <div class="directive-item mt-2">
+                  <span class="directive-label">Core Archetype</span>
+                  ${p.archetype}
+                </div>
+                <p class="eyebrow mt-3">How to Live With It</p>
+                <ul class="habit-list">
+                  ${p.habits.map((h) => `<li><span style="color:var(--gold);">✦</span><span>${h}</span></li>`).join('')}
+                </ul>
+                <div class="grid-2 mt-3">
+                  <div class="directive-item" style="border-color: rgba(248,113,113,0.25);">
+                    <span class="directive-label" style="color:#FCA5A5;">Shadow Signs</span>
+                    ${p.shadow}
+                  </div>
+                  <div class="directive-item" style="border-color: var(--border-gold);">
+                    <span class="directive-label">Best Timing</span>
+                    ${p.timing}
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        list.querySelectorAll('.planet-card-head').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const card = btn.closest('.planet-card');
+            const id = card.getAttribute('data-planet-id');
+            if (openPlanetIds.has(id)) openPlanetIds.delete(id);
+            else openPlanetIds.add(id);
+            const nowOpen = openPlanetIds.has(id);
+            card.classList.toggle('open', nowOpen);
+            btn.setAttribute('aria-expanded', String(nowOpen));
+          });
+        });
+      }
+
+      document.querySelectorAll('#planet-filters .filter-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activePlanetFilter = btn.getAttribute('data-filter');
+          document.querySelectorAll('#planet-filters .filter-pill').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderPlanets();
+        });
+      });
+
+      document.getElementById('planet-search').addEventListener('input', (e) => {
+        planetSearchQuery = e.target.value;
+        renderPlanets();
+      });
+
+      // ============================================================
+      // 3. FORCES: RHYTHMS & HERMETIC PRINCIPLES
+      // ============================================================
+      const RHYTHMS_DATA = [
+        {
+          title: 'Solar & Circadian Rhythm',
+          subtitle: 'Light exposure, cortisol/melatonin & 90-min ultradian cycles',
+          body: 'Your brain anchors biological time using morning sunlight, triggering daytime alertness and setting a ~14–16 hour timer for nighttime melatonin. Inside the day, human focus pulses in roughly 90-minute ultradian waves followed by a 15–20 minute dip.',
+          practice: 'Get outdoor light within 30 minutes of waking, work in 90-minute focused sprints with real breaks, and dim lights after sunset.'
+        },
+        {
+          title: 'Lunar Tides & Emotional Cadence',
+          subtitle: '29.5-day new-to-full arc of output & recovery',
+          body: 'The Moon’s gravity pulls Earth’s oceans into high and low tides twice daily, while its 29.5-day light cycle creates a natural rhythm of expansion (New to Full) and consolidation (Full to New).',
+          practice: 'Use waxing weeks to initiate and build; use waning weeks to edit, recover, and close open loops.'
+        },
+        {
+          title: 'Seasonal & Axial Tilt Dynamics',
+          subtitle: '23.4° tilt driving equinox balance & solstice pivots',
+          body: 'Earth’s seasons come from its axial tilt, not distance to the Sun. Solstices mark peak light and darkness; equinoxes mark equal balance—giving the year an organic exhale and inhale.',
+          practice: 'Match your ambition to the season: lean outward in brighter months, and protect planning, study, and deep rest in darker months.'
+        },
+        {
+          title: 'Geomagnetic & Earth Resonance',
+          subtitle: 'Magnetosphere shielding, stillness & nervous system calm',
+          body: 'Earth’s molten iron core generates a protective magnetic field deflecting solar wind. Stepping out of artificial stimulation reconnects your nervous system to stable physical cues.',
+          practice: 'Spend time outdoors daily without earbuds or screens; treat quiet walks and deep sleep as foundational maintenance.'
+        },
+        {
+          title: 'Planetary Harmonics & Chaldean Order',
+          subtitle: 'How classical orbital speeds order the days & hours',
+          body: 'Ancient astronomers ordered the 7 visible bodies from slowest to fastest: Saturn, Jupiter, Mars, Sun, Venus, Mercury, Moon. Assigning one body to each consecutive hour automatically produces the exact traditional order of the 7-day week.',
+          practice: 'Use the Chaldean sequence as a simple mental cue to vary your focus across deep work, movement, communication, and rest.'
+        }
+      ];
+
+      const HERMETIC_DATA = [
+        { num: 'I', title: 'Mentalism', axiom: '“The All is Mind.”', body: 'Your lens shapes your lived reality; repeated attention turns into habit and worldview.', practice: 'Audit what you consume daily, because what you feed your attention becomes your default mindset.' },
+        { num: 'II', title: 'Correspondence', axiom: '“As above, so below.”', body: 'Patterns repeat across scales—how you handle small promises mirrors how you handle major ambitions.', practice: 'Change big trajectories by fixing one small daily habit and keeping your immediate space in order.' },
+        { num: 'III', title: 'Vibration', axiom: '“Nothing rests; everything moves.”', body: 'Everything from atoms to moods operates in motion and frequency; stagnation is simply unmoved energy.', practice: 'Break a stuck emotional state physically with brisk walking, cold water, music, or steady breathing.' },
+        { num: 'IV', title: 'Polarity', axiom: '“Everything is dual; poles are identical in nature.”', body: 'Opposites like fear and excitement or calm and anger are degrees along the same spectrum.', practice: 'Reframe nervous tension as unchanneled readiness and direct it into one clear next action.' },
+        { num: 'V', title: 'Rhythm', axiom: '“Everything flows, out and in.”', body: 'Intensity always swings back toward recovery; fighting the trough leads to burnout.', practice: 'Schedule deliberate recovery right after intense focus rather than waiting until you collapse.' },
+        { num: 'VI', title: 'Cause & Effect', axiom: '“Every cause has its effect.”', body: 'Results follow consistent inputs—sleep, food, focus, and speech compound silently over time.', practice: 'When something breaks, calmly trace the upstream habit you can adjust tomorrow.' },
+        { num: 'VII', title: 'Gender (Active & Receptive)', axiom: '“Dynamic balance of generating & shaping.”', body: 'Progress requires both active force (initiating, deciding) and receptive space (listening, incubating).', practice: 'Alternate between execution mode and quiet reflection instead of living permanently in just one.' }
+      ];
+
+      function buildAccordionHTML(item, badge) {
+        return `
+          <div class="accordion-item">
+            <button type="button" class="accordion-head" aria-expanded="false">
+              <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+                ${badge ? `<span class="accordion-num">${badge}</span>` : ''}
+                <div style="min-width:0;">
+                  <p style="font-size:14px; font-weight:600; color:var(--ivory);">${item.title}</p>
+                  <p class="xs muted" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${item.subtitle || item.axiom}</p>
+                </div>
+              </div>
+              <span class="chevron">▾</span>
+            </button>
+            <div class="accordion-body">
+              <p>${item.body}</p>
+              <div class="directive-item mt-3" style="border-color: var(--border-gold);">
+                <span class="directive-label">Practice</span>
+                ${item.practice}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function initForces() {
+        const rList = document.getElementById('rhythms-list');
+        const hList = document.getElementById('hermetic-list');
+        rList.innerHTML = RHYTHMS_DATA.map((x) => buildAccordionHTML(x, null)).join('');
+        hList.innerHTML = HERMETIC_DATA.map((x) => buildAccordionHTML(x, x.num)).join('');
+
+        document.querySelectorAll('#tab-forces .accordion-head').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const item = btn.closest('.accordion-item');
+            const open = item.classList.toggle('open');
+            btn.setAttribute('aria-expanded', String(open));
+          });
+        });
+      }
+
+      // ============================================================
+      // 4. JOURNAL: LOCAL PERSISTENCE, SEARCH, EXPORT & IMPORT
+      // ============================================================
+      let entries = loadJSON(STORAGE_JOURNAL_KEY, []);
+      if (!Array.isArray(entries)) entries = [];
+
+      let journalSearch = '';
+      let journalFilterDay = 'all';
+
+      function renderJournal() {
+        const list = document.getElementById('journal-list');
+        const countEl = document.getElementById('journal-count');
+        countEl.textContent = `${entries.length}`;
+
+        const q = journalSearch.trim().toLowerCase();
+        const filtered = entries.filter((e) => {
+          if (journalFilterDay !== 'all' && e.dayRuler !== journalFilterDay) return false;
+          if (!q) return true;
+          return `${e.text} ${e.mood} ${e.moon} ${e.dayRuler} ${e.hourRuler}`.toLowerCase().includes(q);
+        });
+
+        if (filtered.length === 0) {
+          list.innerHTML = `<div class="card" style="text-align:center;"><p class="small muted">${entries.length === 0 ? 'No field notes yet. Log your first cosmic check-in above.' : 'No notes match your search filter.'}</p></div>`;
+          return;
+        }
+
+        list.innerHTML = filtered.map((e) => `
+          <article class="entry-card">
+            <div class="flex-between" style="align-items:flex-start;">
+              <div style="display:flex; flex-wrap:wrap; gap:5px;">
+                <span class="pill pill-gold">${escapeHTML(e.moon)}</span>
+                <span class="pill">${escapeHTML(e.dayRuler)}</span>
+                <span class="pill pill-dim">${escapeHTML(e.hourRuler)} Hr</span>
+                <span class="pill pill-dim">${escapeHTML(e.mood)}</span>
+              </div>
+              <button type="button" class="btn-ghost danger del-entry-btn" data-id="${escapeHTML(e.id)}">Delete</button>
+            </div>
+            <p class="entry-text">${escapeHTML(e.text)}</p>
+            <time class="xs muted" style="display:block; margin-top:10px;">${escapeHTML(e.timestamp)}</time>
+          </article>
+        `).join('');
+
+        list.querySelectorAll('.del-entry-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-id');
+            if (btn.getAttribute('data-confirm') !== 'yes') {
+              btn.setAttribute('data-confirm', 'yes');
+              btn.textContent = 'Confirm?';
+              setTimeout(() => {
+                if (btn.isConnected && btn.getAttribute('data-confirm') === 'yes') {
+                  btn.removeAttribute('data-confirm');
+                  btn.textContent = 'Delete';
+                }
+              }, 3000);
+              return;
+            }
+            entries = entries.filter((item) => item.id !== id);
+            saveJSON(STORAGE_JOURNAL_KEY, entries);
+            renderJournal();
+            showToast('Entry deleted.');
+          });
+        });
+      }
+
+      document.getElementById('journal-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('journal-input');
+        const text = input.value.trim();
+        if (!text) {
+          showToast('Write a reflection before saving.');
+          return;
+        }
+        const entry = {
+          id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          text,
+          mood: document.getElementById('journal-mood').value,
+          moon: liveSnapshot.moon,
+          dayRuler: liveSnapshot.dayRuler,
+          hourRuler: liveSnapshot.hourRuler,
+          timestamp: new Date().toLocaleString(undefined, {
+            weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
+          })
+        };
+        entries.unshift(entry);
+        saveJSON(STORAGE_JOURNAL_KEY, entries);
+        input.value = '';
+        renderJournal();
+        showToast('Field note saved & tagged.');
+      });
+
+      document.getElementById('journal-search').addEventListener('input', (e) => {
+        journalSearch = e.target.value;
+        renderJournal();
+      });
+
+      document.getElementById('journal-filter-day').addEventListener('change', (e) => {
+        journalFilterDay = e.target.value;
+        renderJournal();
+      });
+
+      // Export JSON Backup
+      document.getElementById('export-btn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(entries, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'solis-noir-journal.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Exported solis-noir-journal.json');
+      });
+
+      // Import JSON Backup
+      const importInput = document.getElementById('import-file-input');
+      document.getElementById('import-btn').addEventListener('click', () => importInput.click());
+      importInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            if (!Array.isArray(parsed)) throw new Error('Invalid format');
+            const existingIds = new Set(entries.map((x) => x.id));
+            let added = 0;
+            parsed.forEach((item) => {
+              if (item && typeof item.text === 'string' && item.id && !existingIds.has(item.id)) {
+                entries.push({
+                  id: String(item.id),
+                  text: item.text,
+                  mood: String(item.mood || 'Observing'),
+                  moon: String(item.moon || 'Unknown'),
+                  dayRuler: String(item.dayRuler || 'Sun'),
+                  hourRuler: String(item.hourRuler || 'Sun'),
+                  timestamp: String(item.timestamp || '')
+                });
+                added++;
+              }
+            });
+            entries.sort((a, b) => (b.id > a.id ? 1 : -1));
+            saveJSON(STORAGE_JOURNAL_KEY, entries);
+            renderJournal();
+            showToast(`Imported ${added} new note${added === 1 ? '' : 's'}.`);
+          } catch {
+            showToast('Invalid JSON backup file.');
+          }
+          importInput.value = '';
+        };
+        reader.readAsText(file);
+      });
+
+      // ============================================================
+      // 5. NAVIGATION & SETTINGS MODAL
+      // ============================================================
+      const navButtons = Array.from(document.querySelectorAll('.nav-btn'));
+      const panels = {
+        cosmos: document.getElementById('tab-cosmos'),
+        planets: document.getElementById('tab-planets'),
+        forces: document.getElementById('tab-forces'),
+        journal: document.getElementById('tab-journal')
+      };
+
+      function switchTab(name) {
+        Object.keys(panels).forEach((k) => panels[k].classList.toggle('active', k === name));
+        navButtons.forEach((b) => b.classList.toggle('active', b.getAttribute('data-tab') === name));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      navButtons.forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+      });
+
+      // Settings Modal
+      const modal = document.getElementById('settings-modal');
+      document.getElementById('open-settings-btn').addEventListener('click', () => {
+        document.getElementById('setting-sunrise').value = settings.sunriseHour;
+        document.getElementById('setting-sunset').value = settings.sunsetHour;
+        document.getElementById('setting-hemisphere').value = settings.hemisphere;
+        modal.classList.add('open');
+      });
+
+      function closeModal() { modal.classList.remove('open'); }
+      document.getElementById('close-settings-btn').addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+      document.getElementById('save-settings-btn').addEventListener('click', () => {
+        const sr = Math.min(10, Math.max(3, parseInt(document.getElementById('setting-sunrise').value, 10) || 6));
+        const ss = Math.min(22, Math.max(15, parseInt(document.getElementById('setting-sunset').value, 10) || 18));
+        const hemi = document.getElementById('setting-hemisphere').value === 'south' ? 'south' : 'north';
+        settings = { sunriseHour: sr, sunsetHour: ss, hemisphere: hemi };
+        saveJSON(STORAGE_SETTINGS_KEY, settings);
+        lastRenderedHourIndex = -1;
+        updateCosmos();
+        closeModal();
+        showToast('Solar timing updated.');
+      });
+
+      // ============================================================
+      // BOOTSTRAP
+      // ============================================================
+      updateCosmos();
+      setInterval(updateCosmos, 1000);
+      renderPlanets();
+      initForces();
+      renderJournal();
+    })();
+  </script>
+</body>
+</html>
