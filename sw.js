@@ -1,5 +1,5 @@
-/* Solis Noir — minimal offline shell */
-const CACHE = 'solis-noir-v1';
+/* Solis Noir — offline shell */
+const CACHE = 'solis-noir-v3';
 const PRECACHE = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (event) => {
@@ -22,15 +22,11 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url);
 
-  // Network-first for weather / external APIs
   if (url.hostname === 'api.weather.gov' || url.origin !== self.location.origin) {
-    event.respondWith(
-      fetch(req).catch(() => caches.match(req))
-    );
+    event.respondWith(fetch(req).catch(() => caches.match(req)));
     return;
   }
 
-  // Cache-first for app shell
   event.respondWith(
     caches.match(req).then((cached) => {
       const fetched = fetch(req).then((res) => {
