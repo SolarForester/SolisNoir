@@ -1,6 +1,6 @@
 /* Solis Noir — offline shell */
 const CACHE = 'solis-noir-v5';
-const PRECACHE = ['./', './index.html', './app.js', './lore.js', './manifest.json'];
+const PRECACHE = ['./', './index.html', './app.js', './lore.js', './sky.js', './manifest.json'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
