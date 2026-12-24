@@ -207,7 +207,7 @@
   ];
 
   function esc(s) {
-    return String(s).replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>');
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
 
   function renderPlanets() {
@@ -215,9 +215,27 @@
     if (!root) return;
     const intro = document.getElementById('planets-intro');
     if (intro) {
-      intro.textContent = 'Seven wanderers, seven temperaments. Each entry is a small field guide: what it is, where it sits in the old order, what it gives, what it costs, and what you can try.';
+      intro.textContent = 'Seven wanderers, seven temperaments. Scan the table, then open a body for the full field guide.';
     }
-    root.innerHTML = PLANETS.map(p => {
+
+    let table = '<div class="lore-card" style="padding:12px 10px"><table class="compare-table" role="table">' +
+      '<thead><tr><th></th><th>Body</th><th>Day</th><th>Metal</th><th>Temperament</th></tr></thead><tbody>';
+    let dayName = '';
+    try { dayName = DAY_RULERS[new Date().getDay()]; } catch (e) {}
+    PLANETS.forEach(p => {
+      const on = p.n === dayName ? ' on' : '';
+      const temper = (p.essence || '').split('.')[0];
+      table += '<tr class="' + on + '">' +
+        '<td class="glyph">' + p.g + '</td>' +
+        '<td class="name">' + esc(p.n) + '</td>' +
+        '<td class="meta">' + esc(p.day) + '</td>' +
+        '<td class="meta">' + esc(p.metal) + '</td>' +
+        '<td>' + esc(temper) + '.</td>' +
+        '</tr>';
+    });
+    table += '</tbody></table></div>';
+
+    const cards = PLANETS.map(p => {
       return (
         '<article class="lore-card planet-card">' +
           '<header class="lore-head">' +
@@ -238,6 +256,8 @@
         '</article>'
       );
     }).join('');
+
+    root.innerHTML = table + cards;
   }
 
   function renderForcesLive() {
@@ -279,6 +299,13 @@
       .join('');
 
     let html = '';
+
+    html += '<div class="force-section"><h3>Rhythm at a glance</h3>';
+    html += '<article class="force-card lore-card" style="padding:12px 10px"><table class="compare-table"><thead><tr><th>Rhythm</th><th>Scale</th><th>Practice</th></tr></thead><tbody>';
+    RHYTHMS.forEach(r => {
+      html += '<tr><td class="name">' + esc(r.t) + '</td><td class="meta">' + esc(r.s) + '</td><td>' + esc(r.p) + '</td></tr>';
+    });
+    html += '</tbody></table></article></div>';
 
     html += '<div class="force-section"><h3>Natural rhythms</h3>';
     RHYTHMS.forEach(r => {
